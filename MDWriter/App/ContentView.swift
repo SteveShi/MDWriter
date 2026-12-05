@@ -658,7 +658,7 @@ struct MarkdownPackageDocument: FileDocument {
         var imagesToCopy: [String] = []
 
         let pattern = #"!\[(.*?)\]\((.*?)\)"#
-        let regex = try! NSRegularExpression(pattern: pattern, options: [])
+        let regex = try NSRegularExpression(pattern: pattern, options: [])
         let nsString = text as NSString
         let matches = regex.matches(
             in: text, options: [], range: NSRange(location: 0, length: nsString.length))

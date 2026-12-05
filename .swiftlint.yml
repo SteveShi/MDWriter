@@ -1,0 +1,32 @@
+included:
+  - MDWriter
+  - Tests
+
+excluded:
+  - Derived
+  - ref
+  - .build
+  - MDWriter.xcodeproj
+  - MDWriter.xcworkspace
+
+only_rules:
+  - force_try
+  - custom_rules
+
+force_try: error
+
+custom_rules:
+  no_stale_project_yml:
+    name: "No Stale XcodeGen References"
+    regex: "(project\\.yml|xcodegen)"
+    match_kinds:
+      - comment
+      - string
+    message: "MDWriter uses Tuist (Project.swift), not XcodeGen/project.yml."
+    severity: error
+
+  no_hardcoded_user_home:
+    name: "No Hardcoded User Home Paths"
+    regex: "/Users/[A-Za-z0-9._-]+/"
+    message: "Do not hardcode machine-local /Users/<name>/ paths in repository code."
+    severity: error

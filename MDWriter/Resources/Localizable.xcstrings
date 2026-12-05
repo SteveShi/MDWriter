@@ -614,6 +614,23 @@
         }
       }
     },
+    "All current notes and folders will be permanently deleted. Are you absolutely sure?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All current notes and folders will be permanently deleted. Are you absolutely sure?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前所有笔记和文件夹将被永久删除。确定要继续吗？"
+          }
+        }
+      }
+    },
     "Allow AI to read and manage Markdown notes and files in selected local folders": {
       "extractionState": "manual",
       "localizations": {

@@ -1,0 +1,30 @@
+name: CI Verification
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    name: Invariants, Lint & Swift 6 Unit Tests
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Run Repository Invariant Checks
+        run: python3 scripts/check_repo_invariants.py
+
+      - name: Run SwiftLint
+        run: |
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --no-cache --strict
+          else
+            brew install swiftlint
+            swiftlint lint --no-cache --strict
+          fi
+
+      - name: Run Swift 6 Core Unit Tests
+        run: ./scripts/run_unit_tests.sh
