@@ -57,13 +57,13 @@ def check_tuist_project_spec() -> None:
         if snippet not in text:
             raise CheckFailure(f"Project.swift missing required setting: {snippet}")
 
-    # Check workflows & scripts for stale XcodeGen / project.yml instructions.
+    # Check active docs & workflows for stale XcodeGen / project.yml instructions.
     scan_targets = [
+        ROOT / "AGENTS.md",
+        ROOT / "CONTRIBUTING.md",
         ROOT / ".github/workflows/release.yml",
         ROOT / ".github/workflows/ci.yml",
     ]
-    if "--check-docs" in sys.argv:
-        scan_targets.extend([ROOT / "AGENTS.md", ROOT / "CONTRIBUTING.md"])
     for target in scan_targets:
         if not target.exists():
             continue
@@ -154,6 +154,10 @@ def check_localization_integrity() -> None:
     strings = data.get("strings")
     if not isinstance(strings, dict) or not strings:
         raise CheckFailure("Localizable.xcstrings missing 'strings' dictionary")
+
+    keys = list(strings.keys())
+    if keys != sorted(keys):
+        raise CheckFailure("Localizable.xcstrings keys must remain alphabetically sorted")
 
     pat = re.compile(
         r'(?:String\s*\(\s*localized:\s*|LocalizedStringKey\s*\(\s*)"((?:[^"\\]|\\.)*)"'
@@ -297,6 +301,62 @@ def check_shell_script_safety() -> None:
             raise CheckFailure(f"{sh_file.relative_to(ROOT)} must include 'set -euo pipefail'")
 
 
+def check_out_of_process_llm_boundary() -> None:
+    project_text = (ROOT / "Project.swift").read_text(encoding="utf-8")
+    forbidden_packages = ["mlx-swift-lm", "mlx-swift", "ChatClientKit"]
+    for pkg in forbidden_packages:
+        if re.search(re.escape(pkg), project_text, flags=re.IGNORECASE):
+            raise CheckFailure(
+                f"Project.swift adds forbidden in-process LLM package '{pkg}'; keep LLM inference out-of-process"
+            )
+
+
+def check_export_style_renderer_parity() -> None:
+    export_style = (ROOT / "MDWriter/Features/Export/ExportStyle.swift").read_text(encoding="utf-8")
+    enum_match = re.search(r"enum\s+ExportStyle\b.*?\{(.*?)\n\}", export_style, flags=re.DOTALL)
+    if not enum_match:
+        raise CheckFailure("Could not locate enum ExportStyle in ExportStyle.swift")
+    cases = re.findall(r"^\s*case\s+([A-Za-z_][A-Za-z0-9_]*)\b", enum_match.group(1), flags=re.MULTILINE)
+    if not cases:
+        raise CheckFailure("No cases found in ExportStyle")
+
+    mrs = (ROOT / "MDWriter/Core/Services/MarkdownRenderService.swift").read_text(encoding="utf-8")
+    p_start = mrs.find("func resolvePalette")
+    p_end = mrs.find("func editorThemePalette")
+    c_start = mrs.find("func buildDocumentCSS")
+    if p_start == -1 or p_end == -1 or c_start == -1:
+        raise CheckFailure("Could not locate resolvePalette/buildDocumentCSS in MarkdownRenderService.swift")
+    palette_sec = mrs[p_start:p_end]
+    css_sec = mrs[c_start:]
+
+    for case_name in cases:
+        if f".{case_name}" not in palette_sec:
+            raise CheckFailure(f"ExportStyle.{case_name} missing from MarkdownRenderService.resolvePalette")
+        if f".{case_name}" not in css_sec:
+            raise CheckFailure(f"ExportStyle.{case_name} missing from MarkdownRenderService.buildDocumentCSS")
+
+
+def check_sse_parser_decoder_reuse() -> None:
+    sse_text = (ROOT / "MDWriter/Core/Services/LLM/SSEParser.swift").read_text(encoding="utf-8")
+    # Ensure JSONDecoder() is not re-instantiated inside function bodies (use shared static/stored decoder).
+    for func_match in re.finditer(r"func\s+[A-Za-z_][A-Za-z0-9_]*\s*\([^)]*\)[^{]*\{", sse_text):
+        idx = func_match.end() - 1
+        depth = 0
+        body = ""
+        for pos in range(idx, len(sse_text)):
+            if sse_text[pos] == "{":
+                depth += 1
+            elif sse_text[pos] == "}":
+                depth -= 1
+                if depth == 0:
+                    body = sse_text[idx:pos + 1]
+                    break
+        if "JSONDecoder()" in body:
+            raise CheckFailure(
+                "SSEParser.swift allocates JSONDecoder() inside a function body; reuse a shared static/instance decoder"
+            )
+
+
 def check_repo_hygiene() -> None:
     tracked = git_tracked_files()
     forbidden_logs = [
@@ -308,20 +368,21 @@ def check_repo_hygiene() -> None:
     if forbidden_logs:
         raise CheckFailure(f"Tracked temporary log files found: {', '.join(forbidden_logs)}")
 
-    # Check tracked config/script/doc files for hardcoded /Users/<name> personal paths.
+    # Check tracked config/script/doc files for hardcoded /Users/<name>/ personal paths.
+    home_path_re = re.compile("/" + "Users/[A-Za-z0-9._-]+/")
     for rel in tracked:
         if rel.startswith(("MDWriter/Assets.xcassets/", "images/", "website/assets/")):
             continue
         if not rel.endswith((".json", ".yml", ".yaml", ".sh", ".py", ".swift", ".md")):
             continue
-        if rel.startswith("brain/pages/"):
+        if rel in ("scripts/check_repo_invariants.py", ".swiftlint.yml"):
             continue
         p = ROOT / rel
         if not p.is_file():
             continue
         content = p.read_text(encoding="utf-8", errors="ignore")
-        if re.search(r"/Users/steve/", content):
-            raise CheckFailure(f"Hardcoded personal path '/Users/steve/' in tracked file: {rel}")
+        if home_path_re.search(content):
+            raise CheckFailure(f"Hardcoded personal home path in tracked file: {rel}")
 
 
 def main() -> int:
@@ -334,6 +395,9 @@ def main() -> int:
         ("whatsnew_menu_placement", check_whatsnew_menu_placement),
         ("image_manager_security", check_image_manager_security),
         ("design_tokens_and_export_decoupling", check_design_tokens_and_export_decoupling),
+        ("out_of_process_llm_boundary", check_out_of_process_llm_boundary),
+        ("export_style_renderer_parity", check_export_style_renderer_parity),
+        ("sse_parser_decoder_reuse", check_sse_parser_decoder_reuse),
         ("shell_script_safety", check_shell_script_safety),
         ("repo_hygiene", check_repo_hygiene),
     ]
