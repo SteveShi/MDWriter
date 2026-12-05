@@ -134,6 +134,7 @@ xcodebuild -project MDWriter.xcodeproj -scheme MDWriter -configuration Debug -de
 
 ## Design System
 
+- **Canonical Spec (`DESIGN.md`)**: Before modifying UI, themes, export styles, or `website/`, read `./DESIGN.md` and verify any design token updates with `npx @google/design.md lint DESIGN.md`.
 - Audience: writers who want a focused, native, trustworthy Markdown editor.
 - Feel: quiet professional writing desk; native macOS first, not a web app imitation.
 - Typography: readability first, with careful English and CJK spacing.
