@@ -39,11 +39,11 @@ struct EditorSearchBar: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
-                .background(Color.black.opacity(0.15))
+                .background(Color.primary.opacity(0.07))
                 .cornerRadius(6)
                 .overlay(
                     RoundedRectangle(cornerRadius: 6)
-                        .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
+                        .stroke(Color.primary.opacity(0.12), lineWidth: 0.5)
                 )
                 .frame(width: 320)
 
@@ -117,7 +117,7 @@ struct EditorSearchBar: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.white.opacity(0.08), lineWidth: 0.5)
+                .stroke(Color.primary.opacity(0.10), lineWidth: 0.5)
         )
         .onAppear {
             isFindFocused = true
@@ -138,7 +138,8 @@ struct SearchActionButton: View {
                 .font(.system(size: 11, weight: .medium))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .background(isProminent ? Color.accentColor : Color.white.opacity(0.1))
+                .background(isProminent ? Color.accentColor : Color.primary.opacity(0.09))
+                .foregroundStyle(isProminent ? Color.white : Color.primary)
                 .cornerRadius(4)
         }
         .buttonStyle(.plain)

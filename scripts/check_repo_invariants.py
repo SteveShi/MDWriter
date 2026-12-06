@@ -303,11 +303,36 @@ def check_shell_script_safety() -> None:
 
 def check_out_of_process_llm_boundary() -> None:
     project_text = (ROOT / "Project.swift").read_text(encoding="utf-8")
-    forbidden_packages = ["mlx-swift-lm", "mlx-swift", "ChatClientKit"]
-    for pkg in forbidden_packages:
-        if re.search(re.escape(pkg), project_text, flags=re.IGNORECASE):
+
+    # ChatClientKit remains forbidden project-wide.
+    if re.search(r"ChatClientKit", project_text, flags=re.IGNORECASE):
+        raise CheckFailure("Project.swift adds forbidden package 'ChatClientKit'")
+
+    # Extract the main MDWriter app target block and ensure it NEVER links local MLX/LLM inference products.
+    main_target_match = re.search(
+        r'\.target\s*\(\s*name:\s*"MDWriter"\s*,.*?product:\s*\.app\b(.*?)(?=\.target\s*\(|\Z)',
+        project_text,
+        flags=re.DOTALL,
+    )
+    if not main_target_match:
+        raise CheckFailure("Could not locate main MDWriter .app target in Project.swift")
+    main_target_block = main_target_match.group(1)
+    for forbidden_product in ["MLXLLM", "MLXLMCommon", "MLXHuggingFace", "mlx-swift"]:
+        if re.search(re.escape(forbidden_product), main_target_block, flags=re.IGNORECASE):
             raise CheckFailure(
-                f"Project.swift adds forbidden in-process LLM package '{pkg}'; keep LLM inference out-of-process"
+                f"Main MDWriter .app target links forbidden in-process LLM product '{forbidden_product}'; keep inference in XPC"
+            )
+
+    # If mlx-swift-lm is declared, verify it is strictly hosted inside an isolated .xpc target.
+    if re.search(r"mlx-swift-lm", project_text, flags=re.IGNORECASE):
+        xpc_match = re.search(
+            r'\.target\s*\(\s*name:\s*"MDWriterInferenceService"\s*,.*?product:\s*\.xpc\b',
+            project_text,
+            flags=re.DOTALL,
+        )
+        if not xpc_match:
+            raise CheckFailure(
+                "mlx-swift-lm declared in Project.swift without isolated MDWriterInferenceService (.xpc) target"
             )
 
 

@@ -82,16 +82,18 @@ jobs:
           xcodebuild -resolvePackageDependencies -project MDWriter.xcodeproj -scheme MDWriter -derivedDataPath build
           
 
-      - name: Build Universal Binary
+      - name: Build Apple Silicon Binary
         run: |
           VERSION_CLEAN=${{ env.VERSION }}
-          xcodebuild -scheme MDWriter \
+          xcodebuild -workspace MDWriter.xcworkspace \
+            -scheme MDWriter \
             -configuration Release \
             -destination 'generic/platform=macOS' \
             -derivedDataPath build \
+            -skipPackagePluginValidation \
             MARKETING_VERSION=$VERSION_CLEAN \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            ARCHS="arm64 x86_64" \
+            ARCHS="arm64" \
             ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO \
             build
@@ -118,9 +120,9 @@ jobs:
           fi
           echo "Info.plist versions OK: CFBundleShortVersionString=$SHORT_VERSION, CFBundleVersion=$BUNDLE_VERSION"
 
-      - name: Package App (Universal and arm64)
+      - name: Package App (Apple Silicon arm64)
         run: |
-          rm -rf dmg_root deploy Build/Universal Build/arm64
+          rm -rf dmg_root deploy Build/arm64
           APP_PATH=$(find build/Build/Products/Release -name "MDWriter.app" -type d | head -n 1)
           if [ -z "$APP_PATH" ]; then
             echo "CRITICAL ERROR: MDWriter.app not found!"
@@ -128,34 +130,17 @@ jobs:
           fi
           VERSION_CLEAN=${{ env.VERSION }}
           
-          mkdir -p Build/Universal Build/arm64
-          cp -R "$APP_PATH" Build/Universal/
-          
-          # Universal Code Signing
-          if [ -d "Build/Universal/MDWriter.app/Contents/Frameworks/Sparkle.framework" ]; then
-            codesign --force --sign - --options=runtime Build/Universal/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Autoupdate.app 2>/dev/null || true
-            codesign --force --sign - --options=runtime Build/Universal/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Helpers/Updater.app 2>/dev/null || true
-            codesign --force --sign - --options=runtime Build/Universal/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B 2>/dev/null || true
-          fi
-          codesign --force --sign - --options=runtime --entitlements MDWriter/App/MDWriter.entitlements Build/Universal/MDWriter.app
-          
-          # 1. Universal ZIP & DMG
-          cd Build/Universal
-          zip -qy -r "$GITHUB_WORKSPACE/MDWriter-${VERSION_CLEAN}-universal.zip" "MDWriter.app"
-          cd "$GITHUB_WORKSPACE"
-          
-          mkdir -p dmg_root_universal
-          cp -R Build/Universal/MDWriter.app dmg_root_universal/
-          hdiutil create -volname "MDWriter" -srcfolder dmg_root_universal -ov -format UDZO "MDWriter-${VERSION_CLEAN}-universal.dmg"
-          rm -rf dmg_root_universal
+          mkdir -p Build/arm64
+          cp -R "$APP_PATH" Build/arm64/
 
-          # 2. arm64 Thinning & Signing
-          cp -R Build/Universal/MDWriter.app Build/arm64/
-          lipo -thin arm64 Build/arm64/MDWriter.app/Contents/MacOS/MDWriter -output Build/arm64/MDWriter.app/Contents/MacOS/MDWriter
+          # Sign embedded XPC Inference Service first (Hardened Runtime)
+          XPC_PATH="Build/arm64/MDWriter.app/Contents/XPCServices/MDWriterInferenceService.xpc"
+          if [ -d "$XPC_PATH" ]; then
+            codesign --force --sign - --options=runtime --entitlements MDWriterInferenceService/MDWriterInferenceService.entitlements "$XPC_PATH"
+          fi
+
+          # Sign Sparkle framework components
           if [ -d "Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework" ]; then
-            if lipo -info Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle 2>/dev/null | grep -q 'x86_64'; then
-              lipo -thin arm64 Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle -output Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle 2>/dev/null || true
-            fi
             codesign --force --sign - --options=runtime Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Autoupdate.app 2>/dev/null || true
             codesign --force --sign - --options=runtime Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B/Helpers/Updater.app 2>/dev/null || true
             codesign --force --sign - --options=runtime Build/arm64/MDWriter.app/Contents/Frameworks/Sparkle.framework/Versions/B 2>/dev/null || true
@@ -172,8 +157,8 @@ jobs:
           hdiutil create -volname "MDWriter" -srcfolder dmg_root_arm64 -ov -format UDZO "MDWriter-${VERSION_CLEAN}-arm64.dmg"
           rm -rf dmg_root_arm64
 
-          echo "ZIP_NAME=MDWriter-${VERSION_CLEAN}-universal.zip" >> $GITHUB_ENV
-          echo "DMG_NAME=MDWriter-${VERSION_CLEAN}-universal.dmg" >> $GITHUB_ENV
+          echo "ZIP_NAME=MDWriter-${VERSION_CLEAN}-arm64.zip" >> $GITHUB_ENV
+          echo "DMG_NAME=MDWriter-${VERSION_CLEAN}-arm64.dmg" >> $GITHUB_ENV
 
       - name: Extract Release Notes (en & zh)
         run: |
@@ -220,7 +205,7 @@ jobs:
 
           # 3. 准备发布目录
           mkdir -p deploy
-          cp "$GITHUB_WORKSPACE/MDWriter-${VERSION_CLEAN}-universal.zip" deploy/
+          cp "$GITHUB_WORKSPACE/MDWriter-${VERSION_CLEAN}-arm64.zip" deploy/
           # 准备多语言更新日志文件
           cp release_notes_en.md "deploy/release_notes_en.md"
           cp release_notes_zh.md "deploy/release_notes_zh.md"
@@ -266,8 +251,6 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            MDWriter-*-universal.zip
-            MDWriter-*-universal.dmg
             MDWriter-*-arm64.zip
             MDWriter-*-arm64.dmg
             release_notes_en.md

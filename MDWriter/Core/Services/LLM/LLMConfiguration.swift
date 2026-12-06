@@ -67,6 +67,25 @@ final class LLMConfiguration {
         }
     }
 
+    var apiProtocol: LLMAPIProtocol {
+        get {
+            let raw = UserDefaults.standard.string(forKey: "llmAPIProtocol") ?? LLMAPIProtocol.auto.rawValue
+            return LLMAPIProtocol(rawValue: raw) ?? .auto
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: "llmAPIProtocol")
+        }
+    }
+
+    var apiKey: String {
+        get {
+            UserDefaults.standard.string(forKey: "llmAPIKey") ?? ""
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "llmAPIKey")
+        }
+    }
+
     // MARK: - Advanced AI Settings
 
     var contextLevel: AIContextLevel {

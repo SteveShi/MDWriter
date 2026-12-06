@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS" />
   <img src="https://img.shields.io/badge/Language-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift" />
-  <img src="https://img.shields.io/badge/Architecture-Universal-blue.svg?style=flat-square" alt="Universal Binary" />
+  <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20(arm64)-blue.svg?style=flat-square" alt="Apple Silicon Only" />
   <img src="https://img.shields.io/badge/License-MPL%202.0-green.svg?style=flat-square" alt="License MPL" />
 </p>
 
@@ -22,7 +22,13 @@ MDWriter is a modern, elegant, and powerful Markdown writing desk for macOS, bui
 
 ---
 
-## ✨ What's New in v4.0
+## ✨ What's New in v4.5
+
+### 🚀 OpenAI `/v1/responses` Dual-Protocol & Isolated MLX Qwen3-0.6B Offline Ghost Text
+* **OpenAI `/v1/responses` Streaming & Auto-Negotiation**: Native support for both `/v1/responses` and `/v1/chat/completions` endpoints with automatic capability detection, streaming reasoning/thinking summaries, multi-turn function tool calling, and optional API key authentication for Ollama, vLLM, LM Studio, and OpenRouter.
+* **Zero-Config Offline Micro-Model Ghost Text (Isolated XPC MLX)**: One-click on-demand download of selectable MLX 4-bit micro-models (`mlx-community/Qwen3-0.6B-4bit` ~340 MB or `mlx-community/Qwen3.5-0.8B-MLX-4bit` ~480 MB, SHA-256 verified with Hugging Face / HF-Mirror selector) running exclusively inside an out-of-process `MDWriterInferenceService.xpc` subprocess. Delivers instant offline sentence completions without installing Ollama while keeping the editor process crash-isolated and lightweight.
+* **Floating Library Quick Open (`⇧⌘O`)**: Centered Spotlight-style library search panel with scope switching (`Library` / `Selected Group`), path + excerpt previews, `↩` open, and `⌘↩` reveal-in-group.
+* **Apple Silicon Native (`arm64`)**: Starting with v4.5.0, MDWriter targets **Apple Silicon Macs (M1 or later)** exclusively to unlock native MLX Metal acceleration. Intel (`x86_64`) builds are discontinued (v4.0.1 remains available for Intel Macs).
 
 ### ⚡️ Inline AI Assistant & Visual Diff Review (`⌘K`)
 * **Floating Command Bar**: Press `⌘K` anywhere in the editor to summon an Apple-native translucent command bar. Supports 8 preset actions (Polish, Shorten, Expand, Fix Grammar, Translate, Professional, Casual, Continue) or freeform natural language instructions.
@@ -78,7 +84,9 @@ MDWriter is a modern, elegant, and powerful Markdown writing desk for macOS, bui
 ## 🚀 Installation
 
 ### Download Prebuilt App
-Download the latest **Universal Binary** (Apple Silicon & Intel) from the [Releases](https://github.com/SteveShi/MDWriter/releases) page.
+Download the latest **Apple Silicon (`arm64`)** build from the [Releases](https://github.com/SteveShi/MDWriter/releases) page.
+
+> **System Requirement (v4.5+):** Requires an Apple Silicon Mac (M1 or later) running macOS 14.0+. Intel (`x86_64`) Macs are no longer supported in v4.5+; please use v4.0.1 on Intel hardware.
 
 ### Homebrew Cask
 ```bash
@@ -87,7 +95,7 @@ brew install --cask mdwriter
 ```
 
 ### Build from Source
-**Requirements:** macOS 14.0+, Xcode 16.0+, [Tuist](https://tuist.io/).
+**Requirements:** Apple Silicon Mac, macOS 14.0+, Xcode 16.0+, [Tuist](https://tuist.io/).
 
 ```bash
 git clone https://github.com/SteveShi/MDWriter.git
@@ -104,6 +112,7 @@ xcodebuild -workspace MDWriter.xcworkspace -scheme MDWriter -configuration Debug
 - **MDEditorKit**: TextKit 2 based in-place Markdown editing component.
 - **Apple NaturalLanguage & Vision**: On-device sentence embedding vector RAG and offline OCR.
 - **Apple AppIntents & CoreSpotlight**: System-level Shortcuts actions and Spotlight search indexing.
+- **Apple MLX (`mlx-swift-lm`) via XPC Service**: Isolated out-of-process Qwen3-0.6B offline continuation runtime with zero main-process inference dependencies.
 - **mcp-swift-sdk**: Model Context Protocol client implementation.
 - **Sparkle 2**: Frictionless in-app update delivery with bilingual release notes.
 

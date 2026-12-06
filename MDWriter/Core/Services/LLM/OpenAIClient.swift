@@ -148,25 +148,62 @@ struct AnySendable: @unchecked Sendable {
     init(_ raw: Any) { self.raw = raw }
 }
 
+// MARK: - Protocol Capability Cache
+
+/// Caches whether a given base URL supports `/v1/responses` so `.auto` mode never pays repeated fallback probes.
+actor EndpointProtocolCache {
+    static let shared = EndpointProtocolCache()
+
+    private var cache: [String: LLMAPIProtocol] = [:]
+
+    func resolvedProtocol(for baseURL: String) -> LLMAPIProtocol? {
+        cache[normalize(baseURL)]
+    }
+
+    func record(_ resolved: LLMAPIProtocol, for baseURL: String) {
+        guard resolved != .auto else { return }
+        cache[normalize(baseURL)] = resolved
+    }
+
+    func reset(baseURL: String) {
+        cache.removeValue(forKey: normalize(baseURL))
+    }
+
+    func resetAll() {
+        cache.removeAll()
+    }
+
+    private func normalize(_ url: String) -> String {
+        let trimmed = url.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.hasSuffix("/") ? String(trimmed.dropLast()) : trimmed
+    }
+}
+
 // MARK: - OpenAI Client
 
-/// HTTP client for OpenAI-compatible LLM server endpoints.
+/// HTTP client for OpenAI-compatible LLM server endpoints supporting both `/v1/responses` and `/v1/chat/completions`.
 final class OpenAIClient: Sendable {
     private let session: URLSession
     private let sseParser = SSEParser()
+    private let protocolCache: EndpointProtocolCache
 
-    init(session: URLSession = .shared) {
+    init(
+        session: URLSession = .shared,
+        protocolCache: EndpointProtocolCache = .shared
+    ) {
         self.session = session
+        self.protocolCache = protocolCache
     }
 
     /// Perform health check against target engine.
-    func healthCheck(baseURL: String, provider: LLMProvider) async -> Bool {
-        let endpoint = baseURL + provider.healthCheckPath
+    func healthCheck(baseURL: String, provider: LLMProvider, apiKey: String? = nil) async -> Bool {
+        let endpoint = normalizeBaseURL(baseURL) + provider.healthCheckPath
         guard let url = URL(string: endpoint) else { return false }
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.timeoutInterval = 3.0
+        applyAuthHeader(apiKey, to: &request)
 
         do {
             let (_, response) = try await session.data(for: request)
@@ -180,8 +217,8 @@ final class OpenAIClient: Sendable {
     }
 
     /// List available models from LLM server.
-    func listModels(baseURL: String) async throws -> [LLMModel] {
-        let endpoint = baseURL + "/v1/models"
+    func listModels(baseURL: String, apiKey: String? = nil) async throws -> [LLMModel] {
+        let endpoint = normalizeBaseURL(baseURL) + "/v1/models"
         guard let url = URL(string: endpoint) else {
             throw URLError(.badURL)
         }
@@ -189,6 +226,7 @@ final class OpenAIClient: Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.timeoutInterval = 5.0
+        applyAuthHeader(apiKey, to: &request)
 
         let (data, response) = try await session.data(for: request)
         guard let httpRes = response as? HTTPURLResponse, (200...299).contains(httpRes.statusCode) else {
@@ -199,43 +237,301 @@ final class OpenAIClient: Sendable {
         return modelRes.data
     }
 
-    /// Send chat completion request with streaming.
+    /// Send streaming completion request, transparently supporting `/v1/responses` and `/v1/chat/completions`.
     func chatCompletionStream(
         baseURL: String,
         model: String,
         messages: [OpenAIMessage],
-        tools: [OpenAIToolDefinition]? = nil
+        tools: [OpenAIToolDefinition]? = nil,
+        apiProtocol: LLMAPIProtocol = .auto,
+        apiKey: String? = nil,
+        maxOutputTokens: Int? = nil
+    ) async throws -> AsyncThrowingStream<ChatStreamDelta, Error> {
+        let normalizedBase = normalizeBaseURL(baseURL)
+
+        switch apiProtocol {
+        case .chatCompletions:
+            return try await performChatCompletionsStream(
+                baseURL: normalizedBase,
+                model: model,
+                messages: messages,
+                tools: tools,
+                apiKey: apiKey,
+                maxOutputTokens: maxOutputTokens
+            )
+
+        case .responses:
+            return try await performResponsesStream(
+                baseURL: normalizedBase,
+                model: model,
+                messages: messages,
+                tools: tools,
+                apiKey: apiKey,
+                maxOutputTokens: maxOutputTokens
+            )
+
+        case .auto:
+            if let cached = await protocolCache.resolvedProtocol(for: normalizedBase) {
+                if cached == .responses {
+                    return try await performResponsesStream(
+                        baseURL: normalizedBase,
+                        model: model,
+                        messages: messages,
+                        tools: tools,
+                        apiKey: apiKey,
+                        maxOutputTokens: maxOutputTokens
+                    )
+                }
+                return try await performChatCompletionsStream(
+                    baseURL: normalizedBase,
+                    model: model,
+                    messages: messages,
+                    tools: tools,
+                    apiKey: apiKey,
+                    maxOutputTokens: maxOutputTokens
+                )
+            }
+
+            do {
+                let stream = try await performResponsesStream(
+                    baseURL: normalizedBase,
+                    model: model,
+                    messages: messages,
+                    tools: tools,
+                    apiKey: apiKey,
+                    maxOutputTokens: maxOutputTokens
+                )
+                await protocolCache.record(.responses, for: normalizedBase)
+                return stream
+            } catch let error as LLMStreamError {
+                if case .httpStatus(let code, _) = error,
+                   Self.shouldFallbackToChatCompletions(statusCode: code)
+                {
+                    await protocolCache.record(.chatCompletions, for: normalizedBase)
+                    return try await performChatCompletionsStream(
+                        baseURL: normalizedBase,
+                        model: model,
+                        messages: messages,
+                        tools: tools,
+                        apiKey: apiKey,
+                        maxOutputTokens: maxOutputTokens
+                    )
+                }
+                throw error
+            }
+        }
+    }
+
+    // MARK: - Protocol Request Builders (Internal for Unit Testing)
+
+    static func shouldFallbackToChatCompletions(statusCode: Int) -> Bool {
+        statusCode == 400 || statusCode == 404 || statusCode == 405 || statusCode == 501
+    }
+
+    func buildChatCompletionsRequestBody(
+        model: String,
+        messages: [OpenAIMessage],
+        tools: [OpenAIToolDefinition]? = nil,
+        maxOutputTokens: Int? = nil
+    ) throws -> [String: Any] {
+        var body: [String: Any] = [
+            "model": model,
+            "messages": try messagesToDictionaries(messages),
+            "stream": true
+        ]
+
+        if let tools, !tools.isEmpty {
+            body["tools"] = try toolsToDictionaries(tools)
+        }
+        if let maxOutputTokens, maxOutputTokens > 0 {
+            body["max_tokens"] = maxOutputTokens
+        }
+        return body
+    }
+
+    func buildResponsesRequestBody(
+        model: String,
+        messages: [OpenAIMessage],
+        tools: [OpenAIToolDefinition]? = nil,
+        maxOutputTokens: Int? = nil
+    ) throws -> [String: Any] {
+        var instructionsParts: [String] = []
+        var inputItems: [[String: Any]] = []
+
+        for message in messages {
+            switch message.role {
+            case "system", "developer":
+                if let text = message.content, !text.isEmpty {
+                    instructionsParts.append(text)
+                }
+
+            case "tool":
+                let callID = message.toolCallId ?? ""
+                inputItems.append([
+                    "type": "function_call_output",
+                    "call_id": callID,
+                    "output": message.content ?? ""
+                ])
+
+            case "assistant":
+                if let text = message.content, !text.isEmpty {
+                    inputItems.append([
+                        "type": "message",
+                        "role": "assistant",
+                        "content": text
+                    ])
+                }
+                if let toolCalls = message.toolCalls {
+                    for call in toolCalls {
+                        inputItems.append([
+                            "type": "function_call",
+                            "call_id": call.id,
+                            "name": call.function.name,
+                            "arguments": call.function.arguments
+                        ])
+                    }
+                }
+
+            default:
+                inputItems.append([
+                    "type": "message",
+                    "role": message.role,
+                    "content": message.content ?? ""
+                ])
+            }
+        }
+
+        var body: [String: Any] = [
+            "model": model,
+            "input": inputItems,
+            "stream": true
+        ]
+
+        if !instructionsParts.isEmpty {
+            body["instructions"] = instructionsParts.joined(separator: "\n\n")
+        }
+
+        if let tools, !tools.isEmpty {
+            body["tools"] = try responsesToolsToDictionaries(tools)
+        }
+
+        if let maxOutputTokens, maxOutputTokens > 0 {
+            body["max_output_tokens"] = maxOutputTokens
+        }
+
+        return body
+    }
+
+    // MARK: - Transport Implementations
+
+    private func performChatCompletionsStream(
+        baseURL: String,
+        model: String,
+        messages: [OpenAIMessage],
+        tools: [OpenAIToolDefinition]?,
+        apiKey: String?,
+        maxOutputTokens: Int?
     ) async throws -> AsyncThrowingStream<ChatStreamDelta, Error> {
         let endpoint = baseURL + "/v1/chat/completions"
         guard let url = URL(string: endpoint) else {
             throw URLError(.badURL)
         }
 
-        var requestBody: [String: Any] = [
-            "model": model,
-            "messages": try messagesToDictionaries(messages),
-            "stream": true
-        ]
-
-        if let tools = tools, !tools.isEmpty {
-            requestBody["tools"] = try toolsToDictionaries(tools)
-        }
+        let requestBody = try buildChatCompletionsRequestBody(
+            model: model,
+            messages: messages,
+            tools: tools,
+            maxOutputTokens: maxOutputTokens
+        )
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        applyAuthHeader(apiKey, to: &request)
         request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
         request.timeoutInterval = 60.0
 
         let (bytes, response) = try await session.bytes(for: request)
-        guard let httpRes = response as? HTTPURLResponse, (200...299).contains(httpRes.statusCode) else {
+        guard let httpRes = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
         }
+        guard (200...299).contains(httpRes.statusCode) else {
+            let detail = await readErrorBodySnippet(from: bytes)
+            throw LLMStreamError.httpStatus(httpRes.statusCode, detail)
+        }
 
-        return sseParser.parseStream(bytes: bytes)
+        return sseParser.parseStream(bytes: bytes, apiProtocol: .chatCompletions)
+    }
+
+    private func performResponsesStream(
+        baseURL: String,
+        model: String,
+        messages: [OpenAIMessage],
+        tools: [OpenAIToolDefinition]?,
+        apiKey: String?,
+        maxOutputTokens: Int?
+    ) async throws -> AsyncThrowingStream<ChatStreamDelta, Error> {
+        let endpoint = baseURL + "/v1/responses"
+        guard let url = URL(string: endpoint) else {
+            throw URLError(.badURL)
+        }
+
+        let requestBody = try buildResponsesRequestBody(
+            model: model,
+            messages: messages,
+            tools: tools,
+            maxOutputTokens: maxOutputTokens
+        )
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        applyAuthHeader(apiKey, to: &request)
+        request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
+        request.timeoutInterval = 60.0
+
+        let (bytes, response) = try await session.bytes(for: request)
+        guard let httpRes = response as? HTTPURLResponse else {
+            throw URLError(.badServerResponse)
+        }
+        guard (200...299).contains(httpRes.statusCode) else {
+            let detail = await readErrorBodySnippet(from: bytes)
+            throw LLMStreamError.httpStatus(httpRes.statusCode, detail)
+        }
+
+        return sseParser.parseStream(bytes: bytes, apiProtocol: .responses)
     }
 
     // MARK: - Helpers
+
+    private func normalizeBaseURL(_ baseURL: String) -> String {
+        let trimmed = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.hasSuffix("/") ? String(trimmed.dropLast()) : trimmed
+    }
+
+    private func applyAuthHeader(_ apiKey: String?, to request: inout URLRequest) {
+        guard let key = apiKey?.trimmingCharacters(in: .whitespacesAndNewlines), !key.isEmpty else {
+            return
+        }
+        request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
+    }
+
+    private func readErrorBodySnippet(from bytes: URLSession.AsyncBytes) async -> String? {
+        var collected: [UInt8] = []
+        collected.reserveCapacity(512)
+        do {
+            for try await byte in bytes {
+                collected.append(byte)
+                if collected.count >= 512 { break }
+            }
+        } catch {
+            return nil
+        }
+        guard !collected.isEmpty else { return nil }
+        return String(bytes: collected, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     private func messagesToDictionaries(_ messages: [OpenAIMessage]) throws -> [[String: Any]] {
         let encoder = JSONEncoder()
@@ -249,5 +545,19 @@ final class OpenAIClient: Sendable {
         let data = try encoder.encode(tools)
         let json = try JSONSerialization.jsonObject(with: data)
         return (json as? [[String: Any]]) ?? []
+    }
+
+    private func responsesToolsToDictionaries(_ tools: [OpenAIToolDefinition]) throws -> [[String: Any]] {
+        let encoder = JSONEncoder()
+        return try tools.map { tool in
+            let paramData = try encoder.encode(tool.function.parameters)
+            let paramObj = (try? JSONSerialization.jsonObject(with: paramData)) ?? [:]
+            return [
+                "type": tool.type,
+                "name": tool.function.name,
+                "description": tool.function.description,
+                "parameters": paramObj
+            ]
+        }
     }
 }

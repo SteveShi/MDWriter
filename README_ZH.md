@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/平台-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS" />
   <img src="https://img.shields.io/badge/语言-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift" />
-  <img src="https://img.shields.io/badge/架构-Universal-blue.svg?style=flat-square" alt="Universal Binary" />
+  <img src="https://img.shields.io/badge/架构-Apple%20Silicon%20(arm64)-blue.svg?style=flat-square" alt="Apple Silicon Only" />
   <img src="https://img.shields.io/badge/协议-MPL%202.0-green.svg?style=flat-square" alt="License MPL" />
 </p>
 
@@ -22,7 +22,13 @@ MDWriter 是一款专为 macOS 深度定制的现代、沉浸且功能完备的�
 
 ---
 
-## ✨ v4.0 重大更新特性
+## ✨ v4.5 重大更新特性
+
+### 🚀 OpenAI `/v1/responses` 双协议升级与独立 XPC 离线 Qwen3-0.6B 续写
+* **OpenAI `/v1/responses` 流式协议与自动协商**：原生兼容 `/v1/responses` 与 `/v1/chat/completions` 双协议，支持端点能力自动探测与无痛降级、流式思考摘要、多轮函数工具调用与可选 API Key 鉴权，无缝适配新版 Ollama、vLLM、LM Studio 与 OpenRouter。
+* **免安装离线微模型幽灵续写（独立 MLX XPC 子进程）**：应用内一键按需下载可选 MLX 4-bit 微模型（`mlx-community/Qwen3-0.6B-4bit` 约 340 MB 或 `mlx-community/Qwen3.5-0.8B-MLX-4bit` 约 480 MB，支持 Hugging Face / HF-Mirror 国内镜像与 SHA-256 校验），权重加载与推理完全隔离在独立的 `MDWriterInferenceService.xpc` 子进程中运行。无需安装 Ollama、断网即用，同时确保主编辑器进程零崩溃风险与空闲自动释放显存。
+* **悬浮式文库快速打开 (`⇧⌘O`)**：居中悬浮检索面板，支持文稿库与当前分组范围切换、层级路径与摘要预览、回车打开与 `⌘↩` 定位到分组。
+* **Apple Silicon (`arm64`) 专属构建**：自 v4.5.0 起，MDWriter 全面转向 Apple Silicon（M1 及更新机型）原生构建以启用 MLX Metal 加速，不再提供 Intel (`x86_64`) 构建（Intel 机型请继续使用 v4.0.1）。
 
 ### ⚡️ 编辑器内联 AI 助手与可视化 Diff 审阅 (`⌘K`)
 * **光标悬浮指令栏**：在编辑器任意位置按下 `⌘K` 瞬间呼出 Apple 原生毛玻璃指令输入框。预设 8 项高频写作动作（润色、精简、扩写、语法纠错、双向翻译、商务语气、休闲语气、段落续写），或输入自然语言自由交互。
@@ -78,7 +84,9 @@ MDWriter 是一款专为 macOS 深度定制的现代、沉浸且功能完备的�
 ## 🚀 安装指南
 
 ### 下载预编译应用
-从 [Releases](https://github.com/SteveShi/MDWriter/releases) 页面获取最新的 **Universal Binary**（通用二进制，同时支持 Apple Silicon 与 Intel 芯片）。
+从 [Releases](https://github.com/SteveShi/MDWriter/releases) 页面获取最新的 **Apple Silicon (`arm64`)** 预编译应用。
+
+> **系统要求（v4.5+）：** 仅支持配备 Apple Silicon（M1 及以上）芯片的 Mac 与 macOS 14.0+。自 v4.5.0 起已停止支持 Intel (`x86_64`) 芯片，Intel 用户请下载 v4.0.1。
 
 ### Homebrew 安装
 ```bash
@@ -87,7 +95,7 @@ brew install --cask mdwriter
 ```
 
 ### 源码编译
-**系统要求：** macOS 14.0+, Xcode 16.0+, [Tuist](https://tuist.io/)。
+**系统要求：** Apple Silicon Mac、macOS 14.0+、Xcode 16.0+、[Tuist](https://tuist.io/)。
 
 ```bash
 git clone https://github.com/SteveShi/MDWriter.git
@@ -104,6 +112,7 @@ xcodebuild -workspace MDWriter.xcworkspace -scheme MDWriter -configuration Debug
 - **MDEditorKit**：基于 TextKit 2 构建的高性能 Markdown 原地行内编辑组件。
 - **Apple NaturalLanguage & Vision**：端侧句子向量嵌入与离线文本多模态识别。
 - **Apple AppIntents & CoreSpotlight**：系统快捷指令与 Spotlight 聚焦搜索集成。
+- **Apple MLX (`mlx-swift-lm`) + 独立 XPC Service**：隔离运行的端侧 Qwen3-0.6B 离线续写子进程，确保主进程零推理库依赖与崩溃隔离。
 - **mcp-swift-sdk**：Model Context Protocol 客户端标准实现。
 - **Sparkle 2**：流畅的原生 macOS 自动更新与双语更新日志发布机制。
 

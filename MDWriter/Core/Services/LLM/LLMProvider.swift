@@ -6,6 +6,23 @@
 import Foundation
 import SwiftUI
 
+/// Wire protocol used when talking to OpenAI-compatible LLM endpoints.
+enum LLMAPIProtocol: String, CaseIterable, Codable, Identifiable, Sendable {
+    case auto = "auto"
+    case responses = "responses"
+    case chatCompletions = "chatCompletions"
+
+    var id: String { rawValue }
+
+    var localizedName: LocalizedStringKey {
+        switch self {
+        case .auto: return LocalizedStringKey("Auto (Prefer /v1/responses)")
+        case .responses: return LocalizedStringKey("Responses API (/v1/responses)")
+        case .chatCompletions: return LocalizedStringKey("Chat Completions (/v1/chat/completions)")
+        }
+    }
+}
+
 /// Supported local LLM inference engines.
 enum LLMProvider: String, CaseIterable, Codable, Identifiable, Sendable {
     case ollama = "ollama"
@@ -90,5 +107,10 @@ enum LLMProvider: String, CaseIterable, Codable, Identifiable, Sendable {
     /// Chat completions path
     var chatCompletionsPath: String {
         return "/v1/chat/completions"
+    }
+
+    /// Responses API path
+    var responsesPath: String {
+        return "/v1/responses"
     }
 }

@@ -210,6 +210,9 @@ struct LibraryView: View {
                 )
                 .navigationTitle(navigationTitle)
                 .toolbar {
+                    if #available(macOS 26.0, *) {
+                        ToolbarSpacer(.flexible, placement: .primaryAction)
+                    }
                     ToolbarItem(placement: .primaryAction) {
                         HStack {
                             if case .trash = selectionMode {
@@ -334,6 +337,24 @@ struct LibraryView: View {
         .onReceive(NotificationCenter.default.publisher(for: .restoreLibrary)) { _ in
             importBackup()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .showQuickOpen)) { _ in
+            withAnimation(.easeOut(duration: 0.16)) {
+                isSearching.toggle()
+            }
+        }
+        .overlay {
+            if isSearching {
+                QuickOpenSearchView(
+                    notes: nonTrashedNotes,
+                    selectionMode: selectionMode,
+                    isPresented: $isSearching,
+                    onOpen: openFromQuickOpen,
+                    onReveal: revealFromQuickOpen
+                )
+                .transition(.opacity.combined(with: .scale(scale: 0.98, anchor: .top)))
+                .zIndex(200)
+            }
+        }
         .focusedSceneValue(\.hasSelectedNote, selectedNote != nil)
         .onOpenURL { url in
             if url.scheme == "mdwriter", url.host == "note" {
@@ -354,6 +375,37 @@ struct LibraryView: View {
             } else {
                 importSingleNote(from: url)
             }
+        }
+    }
+
+    private func openFromQuickOpen(_ note: Note) {
+        withAnimation(.easeInOut(duration: 0.16)) {
+            if case .trash = selectionMode {
+                selectionMode = .all
+            }
+            selectedNote = note
+        }
+    }
+
+    private func revealFromQuickOpen(_ note: Note) {
+        withAnimation(.easeInOut(duration: 0.18)) {
+            if !showLibrary {
+                showLibrary = true
+                columnVisibility.wrappedValue = .all
+            }
+            if let folder = note.folder {
+                selectionMode = .folder(folder)
+            } else if let path = note.externalFilePath,
+                      let external = externalFolderManager.mountedFolders.first(where: { folder in
+                          guard let prefix = folder.resolveURL()?.path, !prefix.isEmpty else { return false }
+                          return path.hasPrefix(prefix)
+                      })
+            {
+                selectionMode = .externalFolder(external)
+            } else {
+                selectionMode = .inbox
+            }
+            selectedNote = note
         }
     }
 

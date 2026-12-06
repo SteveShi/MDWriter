@@ -277,10 +277,10 @@ struct ContentView: View {
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showOutline)
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showChatPanel)
-        .preferredColorScheme(currentTheme.colorScheme)
         .toolbarBackground(.hidden, for: .windowToolbar)
         .toolbarRole(.editor)  // 关键：确保编辑器工具栏在窗口最右侧
         .onAppear {
+            currentTheme.applyToApplication()
             editorSettings.syncSystemColorScheme(systemScheme)
             if let content = note?.content {
                 editorController.syncInitialText(content)
@@ -289,6 +289,9 @@ struct ContentView: View {
         }
         .onChange(of: systemScheme) { _, newScheme in
             editorSettings.syncSystemColorScheme(newScheme)
+        }
+        .onChange(of: currentTheme) { _, newTheme in
+            newTheme.applyToApplication()
         }
         .onDisappear {
             flushAutoSave()
@@ -305,6 +308,9 @@ struct ContentView: View {
             }
         }
         .toolbar {
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.flexible, placement: .primaryAction)
+            }
             ToolbarItemGroup(placement: .primaryAction) {
                 // 1. 字体选择 (Aa) - 文字风格
                 Button(action: { showFontSettings = true }) {
@@ -378,17 +384,16 @@ struct ContentView: View {
                 .disabled(note == nil)
                 .help(LocalizedStringKey("Export Document"))
 
-                // 5. 搜索 (Internal Editor Search)
+                // 5. 快速打开 / 文库搜索 (Quick Open)
                 Button(action: {
-                    withAnimation(.spring()) {
-                        editorController.isSearchVisible.toggle()
+                    withAnimation(.easeOut(duration: 0.16)) {
+                        isSearching.toggle()
                     }
                 }) {
                     Image(systemName: "magnifyingglass")
-                        .foregroundColor(editorController.isSearchVisible ? .accentColor : .primary)
+                        .foregroundColor(isSearching ? .accentColor : .primary)
                 }
-                .disabled(note == nil)
-                .help(LocalizedStringKey("Find and Replace"))
+                .help(LocalizedStringKey("Open Quickly"))
 
                 // 6. 内联 AI 助手 (Inline AI Assistant ⌘K)
                 Button(action: {

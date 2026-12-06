@@ -128,6 +128,10 @@ class EditorSettings: ObservableObject {
 
     /// 供 ContentView 在 SwiftUI `@Environment(\.colorScheme)` 变更时立即同步。
     func syncSystemColorScheme(_ scheme: ColorScheme) {
+        guard currentAppTheme == .system else {
+            observedSystemIsDark = nil
+            return
+        }
         let isDark = (scheme == .dark)
         if observedSystemIsDark != isDark {
             observedSystemIsDark = isDark
@@ -140,6 +144,11 @@ class EditorSettings: ObservableObject {
     }
 
     private func updateConfiguration() {
+        currentAppTheme.applyToApplication()
+        if currentAppTheme != .system {
+            observedSystemIsDark = nil
+        }
+
         let zoom = UserDefaults.standard.double(forKey: "textZoom")
         let textZoom = zoom > 0 ? zoom : 1.0
 

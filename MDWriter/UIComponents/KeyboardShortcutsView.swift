@@ -41,6 +41,7 @@ struct KeyboardShortcutsView: View {
                     ShortcutSection(
                         title: "Edit",
                         shortcuts: [
+                            ("Open Quickly...", "⇧⌘O"),
                             ("Find...", "⌘F"),
                             ("Find & Replace...", "⌥⌘F"),
                             ("Find Next", "⌘G"),

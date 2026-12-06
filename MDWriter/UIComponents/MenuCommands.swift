@@ -103,6 +103,11 @@ struct EditCommands: Commands {
         CommandGroup(after: .pasteboard) {
             Divider()
 
+            Button(LocalizedStringKey("Open Quickly...")) {
+                NotificationCenter.default.post(name: .showQuickOpen, object: nil)
+            }
+            .keyboardShortcut("o", modifiers: [.command, .shift])
+
             Button(LocalizedStringKey("Find...")) {
                 NotificationCenter.default.post(name: .showFind, object: nil)
             }
@@ -393,6 +398,7 @@ struct HelpCommands: Commands {
 // MARK: - Notification Names
 extension Notification.Name {
     // Edit
+    static let showQuickOpen = Notification.Name("showQuickOpen")
     static let showFind = Notification.Name("showFind")
     static let showFindReplace = Notification.Name("showFindReplace")
     static let findNext = Notification.Name("findNext")

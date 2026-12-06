@@ -31,6 +31,26 @@ enum AppTheme: String, CaseIterable, Identifiable {
         }
     }
 
+    var nsAppearance: NSAppearance? {
+        switch self {
+        case .system: return nil
+        case .light: return NSAppearance(named: .aqua)
+        case .dark: return NSAppearance(named: .darkAqua)
+        }
+    }
+
+    @MainActor
+    func applyToApplication() {
+        guard let app = NSApp else { return }
+        let target = nsAppearance
+        if app.appearance?.name != target?.name {
+            app.appearance = target
+        }
+        for window in app.windows where window.appearance != nil {
+            window.appearance = nil
+        }
+    }
+
     var icon: String {
         switch self {
         case .system: return "circle.lefthalf.filled"

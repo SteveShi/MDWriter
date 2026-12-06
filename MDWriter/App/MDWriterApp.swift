@@ -58,7 +58,6 @@ struct MDWriterApp: App {
         WindowGroup("MDWriter", id: "main") {
             LibraryView()
                 .frame(minWidth: 800, minHeight: 600)
-                .preferredColorScheme(currentTheme.colorScheme)
                 .sheet(isPresented: $showWhatsNewSheet) {
                     WhatsNewSheetView()
                 }
@@ -66,7 +65,11 @@ struct MDWriterApp: App {
                     showWhatsNewSheet = true
                 }
                 .onAppear {
+                    currentTheme.applyToApplication()
                     QuickEntryManager.shared.setupStatusItem(modelContainer: container)
+                }
+                .onChange(of: currentTheme) { _, newTheme in
+                    newTheme.applyToApplication()
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase != .active {
@@ -107,7 +110,12 @@ struct MDWriterApp: App {
         #if os(macOS)
             Settings {
                 SettingsView()
-                    .preferredColorScheme(currentTheme.colorScheme)
+                    .onAppear {
+                        currentTheme.applyToApplication()
+                    }
+                    .onChange(of: currentTheme) { _, newTheme in
+                        newTheme.applyToApplication()
+                    }
             }
         #endif
     }

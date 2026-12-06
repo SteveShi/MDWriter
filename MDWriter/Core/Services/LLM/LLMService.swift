@@ -27,7 +27,7 @@ final class LLMService {
     func fetchAvailableModels() async {
         guard config.isLLMEnabled else { return }
         do {
-            let models = try await client.listModels(baseURL: config.baseURL)
+            let models = try await client.listModels(baseURL: config.baseURL, apiKey: config.apiKey)
             self.availableModels = models
             if config.selectedModel.isEmpty, let first = models.first {
                 config.selectedModel = first.id
@@ -132,7 +132,9 @@ final class LLMService {
                 baseURL: config.baseURL,
                 model: model,
                 messages: openAIMessages,
-                tools: allTools
+                tools: allTools,
+                apiProtocol: config.apiProtocol,
+                apiKey: config.apiKey
             )
 
             var accumulatedText = ""
@@ -192,16 +194,23 @@ final class LLMService {
 
             // Case B: LLM requested tool execution(s)
             if !accumulatedToolCalls.isEmpty {
-                var toolCallsToSave: [OpenAIToolCall] = []
-
-                for (_, tc) in accumulatedToolCalls.sorted(by: { $0.key < $1.key }) {
-                    let toolCallObj = OpenAIToolCall(
+                let sortedToolCalls = accumulatedToolCalls.sorted(by: { $0.key < $1.key })
+                let toolCallsToSave: [OpenAIToolCall] = sortedToolCalls.map { _, tc in
+                    OpenAIToolCall(
                         id: tc.id,
                         type: "function",
                         function: OpenAIFunctionCall(name: tc.name, arguments: tc.args)
                     )
-                    toolCallsToSave.append(toolCallObj)
+                }
 
+                // Preserve the assistant tool_calls turn before appending tool outputs (required by both /v1/chat/completions & /v1/responses)
+                openAIMessages.append(OpenAIMessage(
+                    role: "assistant",
+                    content: finalAssistantContent.isEmpty ? nil : finalAssistantContent,
+                    toolCalls: toolCallsToSave
+                ))
+
+                for (_, tc) in sortedToolCalls {
                     // Execute tool via router
                     let toolResultText = (try? await router.routeAndExecute(name: tc.name, argumentsJSON: tc.args)) ?? "Tool execution failed."
 

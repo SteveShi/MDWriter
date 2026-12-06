@@ -51,7 +51,7 @@ struct DashboardView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // MARK: - Top Tab Bar (Pinned to window toolbar height 52pt)
+            // MARK: - Top Tab Bar (Below window toolbar safe area)
             HStack(spacing: 3) {
                 ForEach(DashboardTab.allCases) { tab in
                     Button {
@@ -81,7 +81,7 @@ struct DashboardView: View {
                 }
             }
             .padding(.horizontal, 10)
-            .frame(height: 52)
+            .frame(height: 44)
             .background(.ultraThinMaterial)
 
             Divider()
@@ -160,6 +160,6 @@ struct DashboardView: View {
             .background(.ultraThinMaterial)
         }
         .frame(minWidth: 260)
-        .ignoresSafeArea(.all, edges: .top)
+        .background(.ultraThinMaterial)
     }
 }

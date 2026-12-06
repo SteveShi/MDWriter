@@ -15,12 +15,17 @@ swiftc \
   -module-cache-path "$MOD_CACHE" \
   -parse-as-library \
   -framework AppKit \
+  -framework CryptoKit \
   -framework SwiftUI \
   -framework Foundation \
+  "$REPO_ROOT/MDWriterInferenceShared/MDWriterInferenceProtocol.swift" \
   "$REPO_ROOT/MDWriter/App/AppTheme.swift" \
   "$REPO_ROOT/MDWriter/Features/Export/ExportStyle.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/LLMProvider.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/SSEParser.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/LLM/OpenAIClient.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/LLM/BuiltInInferenceClient.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/LLM/LocalModelManager.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/ImageManager.swift" \
   "$REPO_ROOT/Tests/MDWriterInvariantTests.swift" \
   -o "$OUT_BIN"

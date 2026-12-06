@@ -128,7 +128,6 @@ struct ChatPanelView: View {
         }
         .frame(minWidth: 300, idealWidth: 360, maxWidth: 420)
         .background(.ultraThinMaterial)
-        .ignoresSafeArea(.all, edges: .top)
         .onAppear {
             Task {
                 await llmService.fetchAvailableModels()
@@ -169,7 +168,7 @@ struct ChatPanelView: View {
             .help(LocalizedStringKey("Close"))
         }
         .padding(.horizontal, 14)
-        .frame(height: 52)
+        .frame(height: 44)
         .background(.ultraThinMaterial)
     }
 }

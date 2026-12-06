@@ -17,9 +17,33 @@ struct WhatsNewItem: Identifiable {
 struct WhatsNewSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
-    let title: String = String(localized: "What's New in MDWriter 4.0")
+    let title: String = String(localized: "What's New in MDWriter 4.5")
 
     let features: [WhatsNewItem] = [
+        WhatsNewItem(
+            icon: "bolt.shield",
+            title: String(localized: "Offline Qwen3-0.6B Ghost Text (MLX XPC)"),
+            subtitle: String(
+                localized:
+                    "One-click downloadable Qwen3-0.6B MLX micro-model running in an isolated XPC subprocess for zero-config offline sentence completion."
+            )
+        ),
+        WhatsNewItem(
+            icon: "arrow.triangle.branch",
+            title: String(localized: "OpenAI /v1/responses Dual Protocol"),
+            subtitle: String(
+                localized:
+                    "Automatic negotiation between /v1/responses and /v1/chat/completions with streaming reasoning and multi-turn tool calling."
+            )
+        ),
+        WhatsNewItem(
+            icon: "magnifyingglass",
+            title: String(localized: "Floating Quick Open Search (⇧⌘O)"),
+            subtitle: String(
+                localized:
+                    "Search across your entire library or current group with instant previews, Return to open, and ⌘Return to reveal."
+            )
+        ),
         WhatsNewItem(
             icon: "sparkles",
             title: String(localized: "Inline AI & Diff Review (⌘K)"),
@@ -34,30 +58,6 @@ struct WhatsNewSheetView: View {
             subtitle: String(
                 localized:
                     "Offline paragraph-level semantic search powered by Apple NaturalLanguage, plus bidirectional WikiLinks and backlinks inspector."
-            )
-        ),
-        WhatsNewItem(
-            icon: "text.viewfinder",
-            title: String(localized: "Vision OCR & Ghost Text"),
-            subtitle: String(
-                localized:
-                    "On-device Vision OCR for images/PDFs and proactive real-time inline ghost text predictions accepted with a single Tab key."
-            )
-        ),
-        WhatsNewItem(
-            icon: "folder.badge.gearshape",
-            title: String(localized: "External Folders & Quick Entry"),
-            subtitle: String(
-                localized:
-                    "Mount local Markdown folders with direct disk sync, and capture quick thoughts via the menu bar popover (⌥⇧N)."
-            )
-        ),
-        WhatsNewItem(
-            icon: "function",
-            title: String(localized: "LaTeX & Mermaid Rendering"),
-            subtitle: String(
-                localized:
-                    "Native KaTeX mathematical formula rendering, Mermaid diagram visual generation, and multi-document combined book export."
             )
         ),
     ]

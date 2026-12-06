@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [4.5.0] - 2026-12-06
+
+### Added
+- **OpenAI `/v1/responses` Dual-Protocol Support**: Upgraded `OpenAIClient` and `SSEParser` to support both `/v1/responses` and `/v1/chat/completions` streaming protocols with automatic endpoint negotiation and fallback caching, reasoning summary deltas, multi-turn function tool calling, and optional API Key authentication for Ollama, vLLM, LM Studio, and OpenRouter.
+- **Zero-Config Offline Micro-Model Ghost Text (Isolated XPC MLX Service)**: Added a dedicated out-of-process `MDWriterInferenceService.xpc` target powered by Apple MLX (`mlx-swift-lm`) supporting selectable `mlx-community/Qwen3-0.6B-4bit` (~340 MB) and `mlx-community/Qwen3.5-0.8B-MLX-4bit` (~480 MB) with one-click in-app on-demand download (Hugging Face & HF-Mirror + SHA-256 verification), idle memory auto-unload, and circuit-breaker crash isolation so the editor process stays lightweight and protected.
+- **Floating Quick Open Library Search (`⇧⌘O`)**: Added a centered Spotlight-style library search panel with scope switching (`Library` / `Selected Group`), folder path and Markdown-cleaned excerpts, keyboard navigation, `↩` open, and `⌘↩` reveal-in-group.
+
+### Changed & Fixed
+- **Apple Silicon (`arm64`) Exclusive Build**: Discontinued Intel (`x86_64`) builds to enable native MLX Metal acceleration inside the isolated XPC inference service.
+- **System Appearance & Toolbar Polish**: Fixed Light-to-System appearance switching via native `NSApp.appearance` management, right-aligned content and editor toolbars on macOS 26+, and prevented right sidebar header overlap.
+
+---
+
+### Chinese
+### 新增
+- **OpenAI `/v1/responses` 双协议流式支持**：升级 `OpenAIClient` 与 `SSEParser`，原生兼容 `/v1/responses` 与 `/v1/chat/completions` 双协议，支持端点自动探测与降级缓存、思考摘要流、多轮函数工具调用及可选 API Key 鉴权，适配 Ollama、vLLM、LM Studio 与 OpenRouter。
+- **免安装离线微模型幽灵续写（独立 XPC MLX 子进程）**：新增完全进程隔离的 `MDWriterInferenceService.xpc` 子进程目标，基于 Apple MLX (`mlx-swift-lm`) 支持可选 `mlx-community/Qwen3-0.6B-4bit`（约 340 MB）与 `mlx-community/Qwen3.5-0.8B-MLX-4bit`（约 480 MB），支持应用内一键按需下载（Hugging Face / HF-Mirror 国内镜像与 SHA-256 校验）、空闲自动释放显存与熔断保护，断网即用且零主进程崩溃风险。
+- **悬浮式文库快速打开 (`⇧⌘O`)**：新增居中悬浮检索面板，支持文稿库与当前分组切换、路径与清理后的 Markdown 摘要预览、上下键选择、回车打开与 `⌘↩` 定位到所属分组。
+
+### 变更与修复
+- **Apple Silicon (`arm64`) 专属发布**：放弃 Intel (`x86_64`) 构建，全面面向 Apple Silicon 原生 MLX Metal 加速。
+- **外观刷新与工具栏优化**：通过原生 `NSApp.appearance` 修复从浅色切回跟随系统时的界面刷新错乱问题，将中栏与编辑栏工具按钮对齐至栏目右侧，并修复右侧仪表盘与 AI 对话顶栏遮挡。
+
 ## [4.0.1] - 2026-11-27
 
 ### Added

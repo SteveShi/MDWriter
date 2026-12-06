@@ -212,7 +212,9 @@ final class InlineAIController: ObservableObject {
                 let stream = try await self.openAIClient.chatCompletionStream(
                     baseURL: config.baseURL,
                     model: config.selectedModel.isEmpty ? "default" : config.selectedModel,
-                    messages: messages
+                    messages: messages,
+                    apiProtocol: config.apiProtocol,
+                    apiKey: config.apiKey
                 )
 
                 for try await delta in stream {
