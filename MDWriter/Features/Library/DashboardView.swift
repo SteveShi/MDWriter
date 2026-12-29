@@ -22,6 +22,20 @@ enum DashboardTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Tabs that should be exposed in the main UI. The Apple Intelligence tab is
+    /// completely hidden whenever the on-device model is not available.
+    static var visibleTabs: [DashboardTab] {
+        #if canImport(FoundationModels)
+            let isAIAvailable = AppleIntelligenceAvailability.current.isAvailable
+            return allCases.filter { tab in
+                if tab == .ai { return isAIAvailable }
+                return true
+            }
+        #else
+            return allCases
+        #endif
+    }
+
     var title: LocalizedStringKey {
         switch self {
         case .overview: return LocalizedStringKey("Overview")
@@ -53,7 +67,7 @@ struct DashboardView: View {
         VStack(spacing: 0) {
             // MARK: - Top Tab Bar (Below window toolbar safe area)
             HStack(spacing: 3) {
-                ForEach(DashboardTab.allCases) { tab in
+                ForEach(DashboardTab.visibleTabs) { tab in
                     Button {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.78)) {
                             selectedTab = tab
@@ -161,5 +175,10 @@ struct DashboardView: View {
         }
         .frame(minWidth: 260)
         .background(.ultraThinMaterial)
+        .onAppear {
+            if !DashboardTab.visibleTabs.contains(selectedTab) {
+                selectedTab = .overview
+            }
+        }
     }
 }

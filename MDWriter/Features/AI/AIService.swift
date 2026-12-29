@@ -28,18 +28,13 @@ class AIService {
 
     // MARK: - Availability
 
-    var isAvailable: Bool {
-        SystemLanguageModel.default.availability == .available
-    }
+    var availability: AppleIntelligenceAvailability { AppleIntelligenceAvailability.current }
 
-    var availabilityDescription: String {
-        switch SystemLanguageModel.default.availability {
-        case .available:
-            return String(localized: "AI Ready")
-        case .unavailable:
-            return String(localized: "AI Unavailable")
-        }
-    }
+    var isAvailable: Bool { availability.isAvailable }
+
+    var availabilityDescription: String { availability.statusTitle }
+
+    var availabilityDetail: String { availability.unavailableDetail }
 
     // MARK: - Session Management
 

@@ -777,6 +777,74 @@
         }
       }
     },
+    "Apple Intelligence Disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence Disabled"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能未启用"
+          }
+        }
+      }
+    },
+    "Apple Intelligence Preparing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence Preparing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能准备中"
+          }
+        }
+      }
+    },
+    "Apple Intelligence Unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence Unavailable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能不可用"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is not available for third-party apps on this device or region.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is not available for third-party apps on this device or region."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前设备或所在地区暂不支持第三方应用调用 Apple 智能。"
+          }
+        }
+      }
+    },
     "Apple Intelligence provides lightweight on-device summary, title generation, and auto-tagging. Zero data leaves your device.": {
       "extractionState": "manual",
       "localizations": {
@@ -2766,6 +2834,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "让 AI 能直接读取互联网任意网页的 HTML 与 Markdown 内容"
+          }
+        }
+      }
+    },
+    "Enable Apple Intelligence in System Settings > Apple Intelligence & Siri.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Apple Intelligence in System Settings > Apple Intelligence & Siri."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“系统设置 > Apple 智能与 Siri”中开启 Apple 智能。"
           }
         }
       }
@@ -6085,6 +6170,23 @@
         }
       }
     },
+    "On-device Apple Intelligence model is downloading or preparing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device Apple Intelligence model is downloading or preparing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能端侧模型正在下载或准备中，请稍候。"
+          }
+        }
+      }
+    },
     "On-device Vision OCR for images/PDFs and proactive real-time inline ghost text predictions accepted with a single Tab key.": {
       "extractionState": "manual",
       "localizations": {
@@ -6894,6 +6996,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要 macOS 26 和 Apple 芯片"
+          }
+        }
+      }
+    },
+    "Requires macOS 26 or Later": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires macOS 26 or Later"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 macOS 26 或更高版本"
+          }
+        }
+      }
+    },
+    "Requires macOS 26 or later on Apple Silicon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires macOS 26 or later on Apple Silicon."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要搭载 Apple Silicon 且运行 macOS 26 或更高版本的 Mac。"
           }
         }
       }

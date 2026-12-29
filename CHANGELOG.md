@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [4.5.1] - 2026-12-29
+
+### Improved & Fixed
+- **Apple Intelligence Availability & Regional Compliance Handling**: Introduced unified `AppleIntelligenceAvailability` probing that distinguishes `.deviceNotEligible` (such as mainland China third-party `FoundationModels` eligibility gating), `.notEnabledInSettings`, `.modelNotReady`, and `.unsupportedOS` instead of showing misleading hardware requirements.
+- **Clean Main UI & Disabled Settings State**: Automatically hides the Apple Intelligence tab in the main Dashboard when on-device Foundation Models are unavailable, and renders Apple Intelligence controls in Settings as greyed out and non-interactive with clear status explanations.
+- **Standard Apple Intelligence Icon & Local LLM Fallback**: Standardized all Apple Intelligence icons to the official `apple.intelligence` SF Symbol (replacing generic `sparkles` icons), and enabled `AIAssistantView` and `DashboardAITab` to fall back cleanly to the configured Local LLM Engine without polluting chat history.
+
+---
+
+### Chinese
+### 优化与修复
+- **Apple 智能可用性与地区合规状态识别**：新增统一的 `AppleIntelligenceAvailability` 状态检测，精确区分设备/地区暂未开放第三方调用（如中国大陆 `FoundationModels` 门控）、系统设置未启用、模型准备中与系统版本不满足，取代原先误导性的硬件提示。
+- **主界面自动隐藏与设置项置灰禁用**：检测到当前环境不支持第三方调用 Apple 智能时，主界面右侧仪表盘直接隐藏 Apple 智能图标；设置页中的 Apple 智能开关与翻译目标语言自动置灰不可操作，并展示明确的不可用原因说明。
+- **标准 Apple 智能图标与本地 LLM 自动降级**：统一使用系统标准的 `apple.intelligence` 图标样式替代 `sparkles`（多个 ✨）；修复 `AIAssistantView` 与 `DashboardAITab` 在 Apple 智能不可用时连带不可用的问题，支持无历史污染地自动降级至已配置的本地 LLM 引擎。
+
 ## [4.5.0] - 2026-12-06
 
 ### Added

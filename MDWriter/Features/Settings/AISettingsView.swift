@@ -41,18 +41,42 @@ struct AISettingsView: View {
     @ObservedObject private var modelManager = LocalModelManager.shared
     @ObservedObject private var xpcClient = BuiltInInferenceClient.shared
 
+    // MARK: - Apple Intelligence Availability
+
+    private var appleIntelligenceAvailability: AppleIntelligenceAvailability {
+        AppleIntelligenceAvailability.current
+    }
+
+    private var isAppleIntelligenceSupported: Bool {
+        appleIntelligenceAvailability.isAvailable
+    }
+
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
             Form {
                 // Section 1: Apple Intelligence
                 Section {
-                    Toggle(LocalizedStringKey("Enable On-Device Apple Intelligence"), isOn: $aiEnabled)
+                    Toggle(
+                        LocalizedStringKey("Enable On-Device Apple Intelligence"),
+                        isOn: Binding(
+                            get: { isAppleIntelligenceSupported ? aiEnabled : false },
+                            set: { aiEnabled = $0 }
+                        )
+                    )
+                    .disabled(!isAppleIntelligenceSupported)
+                    .opacity(isAppleIntelligenceSupported ? 1.0 : 0.55)
 
                     VStack(alignment: .leading, spacing: 4) {
+                        if !isAppleIntelligenceSupported {
+                            Text(appleIntelligenceAvailability.unavailableDetail)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
+                        }
                         Text(LocalizedStringKey("Apple Intelligence provides lightweight on-device summary, title generation, and auto-tagging. Zero data leaves your device."))
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                     }
+                    .opacity(isAppleIntelligenceSupported ? 1.0 : 0.55)
 
                     Picker(LocalizedStringKey("Translation Target Language"), selection: $translationTarget) {
                         Text(LocalizedStringKey("Auto Detect")).tag("auto")
@@ -61,8 +85,12 @@ struct AISettingsView: View {
                         Text(LocalizedStringKey("Simplified Chinese")).tag("zh-Hans")
                     }
                     .pickerStyle(.menu)
+                    .disabled(!isAppleIntelligenceSupported || !aiEnabled)
+                    .opacity((isAppleIntelligenceSupported && aiEnabled) ? 1.0 : 0.55)
                 } header: {
-                    Label(LocalizedStringKey("Apple Intelligence"), systemImage: "apple.intelligence")
+                    Label(LocalizedStringKey("Apple Intelligence"), systemImage: AppleIntelligenceAvailability.standardIconName)
+                        .foregroundStyle(isAppleIntelligenceSupported ? Color.primary : Color.secondary)
+                        .opacity(isAppleIntelligenceSupported ? 1.0 : 0.6)
                 }
 
                 // Section 2: Local LLM Engines

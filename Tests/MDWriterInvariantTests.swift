@@ -200,6 +200,44 @@ private func runLocalModelManagerSecurityTests() {
     expect(BuiltInOfflineModel.qwen35Point8B.repoID == "mlx-community/Qwen3.5-0.8B-MLX-4bit", "Qwen3.5-0.8B repoID mismatch")
 }
 
+@MainActor
+private func runAppleIntelligenceAvailabilityTests() {
+    expect(
+        AppleIntelligenceAvailability.standardIconName == "apple.intelligence",
+        "Apple Intelligence must use the standard apple.intelligence SF Symbol"
+    )
+
+    // Available state
+    expect(AppleIntelligenceAvailability.available.isAvailable, ".available must report isAvailable == true")
+    expect(
+        AppleIntelligenceAvailability.available.unavailableDetail.isEmpty,
+        ".available must not expose an unavailable detail string"
+    )
+    expect(
+        !AppleIntelligenceAvailability.available.statusTitle.isEmpty,
+        ".available must expose a non-empty statusTitle"
+    )
+
+    // Unavailable states
+    let unavailableStates: [AppleIntelligenceAvailability] = [
+        .deviceNotEligible,
+        .notEnabledInSettings,
+        .modelNotReady,
+        .unsupportedOS,
+    ]
+    for state in unavailableStates {
+        expect(!state.isAvailable, "\(state) must report isAvailable == false")
+        expect(!state.statusTitle.isEmpty, "\(state) must expose a non-empty statusTitle")
+        expect(!state.unavailableDetail.isEmpty, "\(state) must expose a non-empty unavailableDetail")
+    }
+
+    // Distinct states must not be equal
+    expect(
+        AppleIntelligenceAvailability.available != .unsupportedOS,
+        ".available and .unsupportedOS must be distinct"
+    )
+}
+
 @main
 @MainActor
 struct MDWriterInvariantTestRunner {
@@ -211,6 +249,7 @@ struct MDWriterInvariantTestRunner {
         runSSEParserDualProtocolTests()
         await runOpenAIResponsesRequestTests()
         runLocalModelManagerSecurityTests()
+        runAppleIntelligenceAvailabilityTests()
 
         if failures.isEmpty {
             print("[PASS] All MDWriter Swift 6 invariant unit tests passed.")

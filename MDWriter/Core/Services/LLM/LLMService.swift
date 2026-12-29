@@ -247,6 +247,51 @@ final class LLMService {
         }
     }
 
+    // MARK: - One-Shot Completion (No Chat History Mutation)
+
+    /// Streams a single system + user completion without inserting or mutating SwiftData
+    /// `ChatMessage` history. Used by lightweight utility actions (summary, tags, title)
+    /// as the Local LLM fallback when Apple Intelligence is unavailable.
+    func completeOneShot(systemPrompt: String, userPrompt: String) async -> String? {
+        guard config.isLLMEnabled else { return nil }
+
+        isProcessing = true
+        errorMessage = nil
+        currentStreamingText = ""
+
+        defer { isProcessing = false }
+
+        let model = config.selectedModel.isEmpty ? "default" : config.selectedModel
+        let messages: [OpenAIMessage] = [
+            OpenAIMessage(role: "system", content: systemPrompt),
+            OpenAIMessage(role: "user", content: userPrompt),
+        ]
+
+        do {
+            let stream = try await client.chatCompletionStream(
+                baseURL: config.baseURL,
+                model: model,
+                messages: messages,
+                apiProtocol: config.apiProtocol,
+                apiKey: config.apiKey
+            )
+
+            var accumulated = ""
+            for try await delta in stream {
+                if let chunk = delta.content, !chunk.isEmpty {
+                    accumulated += chunk
+                    currentStreamingText = accumulated
+                }
+            }
+
+            let trimmed = accumulated.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
     func cancel() {
         currentTask?.cancel()
         isProcessing = false

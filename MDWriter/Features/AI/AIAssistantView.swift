@@ -21,7 +21,14 @@ struct AIAssistantView: View {
     @State private var inputText: String = ""
 
     @AppStorage("aiEnabled") private var aiEnabled: Bool = true
+    @AppStorage("llmEnabled") private var llmEnabled: Bool = true
     @Environment(\.modelContext) private var modelContext
+
+    /// Apple Intelligence section is shown only when the on-device model is available and enabled.
+    private var showAppleIntelligenceSection: Bool { aiService.isAvailable && aiEnabled }
+
+    /// Any usable backend: Apple Intelligence or the Local LLM Engine.
+    private var hasAnyEngine: Bool { showAppleIntelligenceSection || llmEnabled }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -30,10 +37,8 @@ struct AIAssistantView: View {
 
             Divider()
 
-            if !aiService.isAvailable {
+            if !hasAnyEngine {
                 unavailableView
-            } else if !aiEnabled {
-                disabledView
             } else if let action = selectedAction {
                 // Result view
                 resultView(for: action)
@@ -67,9 +72,12 @@ struct AIAssistantView: View {
             Spacer()
 
             HStack(spacing: 8) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 16))
-                    .foregroundStyle(Color.accentColor)
+                Image(
+                    systemName: showAppleIntelligenceSection
+                        ? AppleIntelligenceAvailability.standardIconName : "cpu"
+                )
+                .font(.system(size: 16))
+                .foregroundStyle(Color.accentColor)
                 Text(LocalizedStringKey("AI Assistant"))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
             }
@@ -78,9 +86,9 @@ struct AIAssistantView: View {
 
             // Status indicator
             Circle()
-                .fill(aiService.isAvailable ? Color.green : Color.red)
+                .fill(hasAnyEngine ? Color.green : Color.red)
                 .frame(width: 8, height: 8)
-                .shadow(color: (aiService.isAvailable ? Color.green : Color.red).opacity(0.5), radius: 2)
+                .shadow(color: (hasAnyEngine ? Color.green : Color.red).opacity(0.5), radius: 2)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
@@ -92,49 +100,54 @@ struct AIAssistantView: View {
     private var actionGrid: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                // Apple Intelligence Section
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "apple.intelligence")
-                            .font(.system(size: 12))
-                            .symbolRenderingMode(.multicolor)
-                        Text(LocalizedStringKey("Apple Intelligence (On-Device)"))
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.secondary)
-                    }
+                // Apple Intelligence Section (only when available & enabled)
+                if showAppleIntelligenceSection {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            Image(systemName: AppleIntelligenceAvailability.standardIconName)
+                                .font(.system(size: 12))
+                            Text(LocalizedStringKey("Apple Intelligence (On-Device)"))
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(.secondary)
+                        }
 
-                    LazyVGrid(columns: [
-                        GridItem(.flexible(), spacing: 12),
-                        GridItem(.flexible(), spacing: 12),
-                    ], spacing: 12) {
-                        ForEach(AIAction.allCases.filter { $0.backend == .appleAI }) { action in
-                            AIActionCard(action: action) {
-                                triggerAction(action)
+                        LazyVGrid(columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ], spacing: 12) {
+                            ForEach(AIAction.allCases.filter { $0.backend == .appleAI }) { action in
+                                AIActionCard(action: action) {
+                                    triggerAction(action)
+                                }
                             }
                         }
                     }
                 }
 
-                Divider()
+                if showAppleIntelligenceSection && llmEnabled {
+                    Divider()
+                }
 
                 // Local LLM Section
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "cpu")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.accentColor)
-                        Text(LocalizedStringKey("Local LLM Engine"))
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.secondary)
-                    }
+                if llmEnabled {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "cpu")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Color.accentColor)
+                            Text(LocalizedStringKey("Local LLM Engine"))
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(.secondary)
+                        }
 
-                    LazyVGrid(columns: [
-                        GridItem(.flexible(), spacing: 12),
-                        GridItem(.flexible(), spacing: 12),
-                    ], spacing: 12) {
-                        ForEach(AIAction.allCases.filter { $0.backend == .localLLM }) { action in
-                            AIActionCard(action: action) {
-                                triggerAction(action)
+                        LazyVGrid(columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ], spacing: 12) {
+                            ForEach(AIAction.allCases.filter { $0.backend == .localLLM }) { action in
+                                AIActionCard(action: action) {
+                                    triggerAction(action)
+                                }
                             }
                         }
                     }
@@ -288,31 +301,19 @@ struct AIAssistantView: View {
     private var unavailableView: some View {
         VStack(spacing: 16) {
             Spacer()
-            Image(systemName: "apple.intelligence")
+            Image(systemName: AppleIntelligenceAvailability.standardIconName)
                 .font(.system(size: 40))
                 .foregroundStyle(.tertiary)
-            Text(LocalizedStringKey("AI Unavailable"))
+            Text(aiService.availabilityDescription)
                 .font(.system(size: 15, weight: .semibold))
-            Text(LocalizedStringKey("Requires macOS 26 and Apple Silicon"))
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            Spacer()
-        }
-        .padding(24)
-    }
-
-    private var disabledView: some View {
-        VStack(spacing: 16) {
-            Spacer()
-            Image(systemName: "apple.intelligence")
-                .font(.system(size: 40))
-                .foregroundStyle(.tertiary)
-            Text(LocalizedStringKey("AI Features Disabled"))
-                .font(.system(size: 15, weight: .semibold))
-            Text(LocalizedStringKey("Enable AI features in Settings > AI"))
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
+            Text(
+                aiService.isAvailable
+                    ? String(localized: "Enable AI features in Settings > AI")
+                    : aiService.availabilityDetail
+            )
+            .font(.system(size: 12))
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
             Spacer()
         }
         .padding(24)

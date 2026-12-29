@@ -20,6 +20,7 @@ swiftc \
   -framework Foundation \
   "$REPO_ROOT/MDWriterInferenceShared/MDWriterInferenceProtocol.swift" \
   "$REPO_ROOT/MDWriter/App/AppTheme.swift" \
+  "$REPO_ROOT/MDWriter/Features/AI/AppleIntelligenceAvailability.swift" \
   "$REPO_ROOT/MDWriter/Features/Export/ExportStyle.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/LLMProvider.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/SSEParser.swift" \

@@ -36,7 +36,6 @@ struct ContentView: View {
     // UI 状态 (local only)
     @State private var showShortcutsSheet: Bool = false
     @State private var showFontSettings: Bool = false
-    @State private var showAIAssistant: Bool = false
     @State private var showChatPanel: Bool = false
 
     // 导出状态
