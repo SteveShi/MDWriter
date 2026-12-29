@@ -141,7 +141,7 @@ struct QuickEntryView: View {
         }
         .padding(14)
         .frame(width: 380)
-        .background(.ultraThinMaterial)
+        .modifier(QuickEntryPopoverSurfaceModifier())
     }
 
     private func saveQuickEntry() {
@@ -174,6 +174,17 @@ struct QuickEntryView: View {
             content = ""
             isSavedFeedback = false
             onDismiss()
+        }
+    }
+}
+
+private struct QuickEntryPopoverSurfaceModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            // 宿主为原生 NSPopover，macOS 26+ 由系统直接提供 Liquid Glass 表面，避免叠层
+            content
+        } else {
+            content.background(.ultraThinMaterial)
         }
     }
 }

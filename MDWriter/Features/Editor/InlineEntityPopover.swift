@@ -92,13 +92,13 @@ struct InlineEntityPopover: View {
         }
         .padding(14)
         .frame(width: isMathEntity ? 400 : 340)
-        .background(.ultraThinMaterial)
-        .cornerRadius(12)
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.primary.opacity(0.14), lineWidth: 0.5)
+        .mdGlassSurface(
+            in: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            borderColor: Color.primary.opacity(0.14),
+            shadowColor: Color.black.opacity(0.2),
+            shadowRadius: 14,
+            shadowY: 6
         )
-        .shadow(color: Color.black.opacity(0.2), radius: 14, x: 0, y: 6)
         .onAppear {
             primaryText = entity.primaryText
             secondaryText = entity.secondaryText

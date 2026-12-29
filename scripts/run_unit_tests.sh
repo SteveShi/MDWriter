@@ -28,6 +28,7 @@ swiftc \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/BuiltInInferenceClient.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/LocalModelManager.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/ImageManager.swift" \
+  "$REPO_ROOT/MDWriter/Features/Library/NoteSummaryFormatter.swift" \
   "$REPO_ROOT/Tests/MDWriterInvariantTests.swift" \
   -o "$OUT_BIN"
 

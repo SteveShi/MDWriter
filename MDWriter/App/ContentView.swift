@@ -154,23 +154,25 @@ struct ContentView: View {
                     VStack(spacing: 0) {
                         Spacer(minLength: 0)
 
-                        VStack(spacing: 8) {
-                            if let wikiQuery = editorController.cursorContext.wikiLinkQuery,
-                               inlineAIController.state == .hidden,
-                               editorController.activeEntityForPopover == nil
-                            {
-                                WikiLinkCompletionPopover(
-                                    query: wikiQuery,
-                                    currentNoteID: note?.persistentModelID,
-                                    controller: editorController
-                                )
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
-                            }
+                        LiquidGlassContainer(spacing: 8) {
+                            VStack(spacing: 8) {
+                                if let wikiQuery = editorController.cursorContext.wikiLinkQuery,
+                                   inlineAIController.state == .hidden,
+                                   editorController.activeEntityForPopover == nil
+                                {
+                                    WikiLinkCompletionPopover(
+                                        query: wikiQuery,
+                                        currentNoteID: note?.persistentModelID,
+                                        controller: editorController
+                                    )
+                                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                }
 
-                            GhostTextSuggestionBar(
-                                ghostController: ghostTextController,
-                                editorController: editorController
-                            )
+                                GhostTextSuggestionBar(
+                                    ghostController: ghostTextController,
+                                    editorController: editorController
+                                )
+                            }
                         }
                         .padding(.bottom, 8)
 
@@ -217,8 +219,6 @@ struct ContentView: View {
                     VStack {
                         EditorSearchBar(controller: editorController)
                             .padding(.top, 50) // Pin to top but below title bar
-                            .background(.ultraThinMaterial)
-                            .cornerRadius(10)
                             .padding(.horizontal)
                             .transition(.move(edge: .top).combined(with: .opacity))
                         Spacer()

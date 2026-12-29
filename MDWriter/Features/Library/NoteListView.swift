@@ -135,18 +135,22 @@ struct NoteListView: View {
     }
 
     var body: some View {
+        // 单帧仅过滤并排序一次，避免 ForEach 每行重复触发 O(N log N) 排序
+        let items = displayedNotes
+        let lastIndex = items.count - 1
+
         ScrollView {
             LazyVStack(spacing: 0) {
-                ForEach(Array(displayedNotes.enumerated()), id: \.element.id) { index, note in
+                ForEach(Array(items.enumerated()), id: \.element.persistentModelID) { index, note in
                     let isSelected = (selectedNote == note)
-                    let nextIsSelected = (index + 1 < displayedNotes.count && selectedNote == displayedNotes[index + 1])
+                    let nextIsSelected = (index < lastIndex && selectedNote == items[index + 1])
 
                     NoteRowView(
                         note: note,
                         searchText: searchText,
                         isSelected: isSelected,
                         isListFocused: isListFocused,
-                        showBottomDivider: !isSelected && !nextIsSelected && index < displayedNotes.count - 1
+                        showBottomDivider: !isSelected && !nextIsSelected && index < lastIndex
                     )
                     .contentShape(Rectangle())
                     .onTapGesture {

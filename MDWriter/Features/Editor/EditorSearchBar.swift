@@ -110,14 +110,12 @@ struct EditorSearchBar: View {
             }
         }
         .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(.ultraThinMaterial)
-                .shadow(color: Color.black.opacity(0.25), radius: 15, x: 0, y: 8)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.primary.opacity(0.10), lineWidth: 0.5)
+        .mdGlassSurface(
+            in: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            borderColor: Color.primary.opacity(0.10),
+            shadowColor: Color.black.opacity(0.25),
+            shadowRadius: 15,
+            shadowY: 8
         )
         .onAppear {
             isFindFocused = true

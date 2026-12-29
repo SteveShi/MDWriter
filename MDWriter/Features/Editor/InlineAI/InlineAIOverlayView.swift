@@ -81,13 +81,13 @@ struct InlineAIOverlayView: View {
                         }
                     }
                     .frame(width: 490)
-                    .background(.ultraThinMaterial)
-                    .cornerRadius(14)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14)
-                            .stroke(Color.primary.opacity(0.12), lineWidth: 0.5)
+                    .mdGlassSurface(
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous),
+                        borderColor: Color.primary.opacity(0.12),
+                        shadowColor: Color.black.opacity(0.22),
+                        shadowRadius: 16,
+                        shadowY: 6
                     )
-                    .shadow(color: Color.black.opacity(0.22), radius: 16, x: 0, y: 6)
                     .padding(.top, 64)
                     .transition(.asymmetric(
                         insertion: .scale(scale: 0.96).combined(with: .opacity).combined(with: .move(edge: .top)),

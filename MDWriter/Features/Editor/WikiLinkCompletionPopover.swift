@@ -144,13 +144,13 @@ struct WikiLinkCompletionPopover: View {
                 }
             }
             .frame(width: 280)
-            .background(.ultraThinMaterial)
-            .cornerRadius(10)
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.primary.opacity(0.12), lineWidth: 0.5)
+            .mdGlassSurface(
+                in: RoundedRectangle(cornerRadius: 12, style: .continuous),
+                borderColor: Color.primary.opacity(0.12),
+                shadowColor: Color.black.opacity(0.18),
+                shadowRadius: 12,
+                shadowY: 4
             )
-            .shadow(color: Color.black.opacity(0.18), radius: 12, x: 0, y: 4)
             .onChange(of: query.query) { _, _ in
                 selectedIndex = 0
                 dismissedRange = nil

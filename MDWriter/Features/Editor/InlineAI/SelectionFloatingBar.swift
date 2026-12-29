@@ -87,14 +87,16 @@ struct SelectionFloatingBar: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(4)
-        .background(.ultraThinMaterial)
-        .background(Color.secondary.opacity(0.08))
-        .cornerRadius(10)
-        .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 3)
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .stroke(Color.primary.opacity(0.08), lineWidth: 0.5)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 4)
+        .mdGlassSurface(
+            in: Capsule(),
+            interactive: true,
+            fallbackTint: Color.secondary.opacity(0.08),
+            borderColor: Color.primary.opacity(0.08),
+            shadowColor: Color.black.opacity(0.15),
+            shadowRadius: 8,
+            shadowY: 3
         )
     }
 }

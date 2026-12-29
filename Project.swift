@@ -3,7 +3,7 @@ import ProjectDescription
 let project = Project(
     name: "MDWriter",
     packages: [
-        .package(url: "https://github.com/SteveShi/MDEditorKit.git", from: "2.4.0"),
+        .package(url: "https://github.com/SteveShi/MDEditorKit.git", from: "2.4.1"),
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.9.4"),
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.1"),
         // Strictly scoped to the out-of-process MDWriterInferenceService.xpc target (never linked into MDWriter.app)
@@ -59,8 +59,8 @@ let project = Project(
                     "ENABLE_HARDENED_RUNTIME": "YES",
                     "OTHER_LDFLAGS": ["-framework", "Sparkle"],
                     "CODE_SIGN_ENTITLEMENTS": "MDWriter/App/MDWriter.entitlements",
-                    "MARKETING_VERSION": "4.5.1",
-                    "CURRENT_PROJECT_VERSION": "451"
+                    "MARKETING_VERSION": "4.5.2",
+                    "CURRENT_PROJECT_VERSION": "452"
                 ]
             )
         ),
@@ -86,8 +86,8 @@ let project = Project(
                     "PRODUCT_BUNDLE_IDENTIFIER": "listentotherain.MDWriter.InferenceService",
                     "ENABLE_HARDENED_RUNTIME": "YES",
                     "CODE_SIGN_ENTITLEMENTS": "MDWriterInferenceService/MDWriterInferenceService.entitlements",
-                    "MARKETING_VERSION": "4.5.1",
-                    "CURRENT_PROJECT_VERSION": "451"
+                    "MARKETING_VERSION": "4.5.2",
+                    "CURRENT_PROJECT_VERSION": "452"
                 ]
             )
         )

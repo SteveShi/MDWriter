@@ -238,6 +238,62 @@ private func runAppleIntelligenceAvailabilityTests() {
     )
 }
 
+@MainActor
+private func runNoteSummaryFormatterTests() {
+    let markdown = """
+    # Heading One
+
+    ## Subheading
+      First summary line with **bold** text.
+
+    Second summary line.
+    Third line must not be included.
+    """
+    let summary = NoteSummaryFormatter.extractPlainSummary(from: markdown)
+    expect(
+        summary == "First summary line with **bold** text. Second summary line.",
+        "extractPlainSummary should skip headings/blank lines and stop after 2 lines, got: \(summary)"
+    )
+
+    let longLine = "# Title\n" + String(repeating: "a", count: 500) + "\nSecond line"
+    let truncated = NoteSummaryFormatter.extractPlainSummary(from: longLine, maxLines: 2, maxCharacters: 120)
+    expect(
+        truncated.count == 120,
+        "extractPlainSummary should cap character length at 120, got \(truncated.count)"
+    )
+
+    let emptyHeadings = "# Only Heading\n\n## Another Heading\n   "
+    expect(
+        NoteSummaryFormatter.extractPlainSummary(from: emptyHeadings).isEmpty,
+        "extractPlainSummary should return empty string when only headings/whitespace exist"
+    )
+
+    let cache = NoteSummaryCache()
+    let t0 = Date(timeIntervalSinceReferenceDate: 1_000)
+    var computeCount = 0
+    let first = cache.entry(noteKey: "note-1", modifiedAt: t0, contentLength: markdown.utf8.count) {
+        computeCount += 1
+        return markdown
+    }
+    let second = cache.entry(noteKey: "note-1", modifiedAt: t0, contentLength: markdown.utf8.count) {
+        computeCount += 1
+        return markdown
+    }
+    expect(computeCount == 1, "NoteSummaryCache must hit cache for identical note metadata")
+    expect(first.plain == second.plain, "Cached summary must match original")
+
+    let updated = cache.entry(
+        noteKey: "note-1",
+        modifiedAt: t0.addingTimeInterval(1),
+        contentLength: markdown.utf8.count
+    ) {
+        computeCount += 1
+        return "Updated paragraph"
+    }
+    expect(computeCount == 2, "NoteSummaryCache must invalidate when modifiedAt changes")
+    expect(updated.plain == "Updated paragraph", "Updated summary should reflect new content")
+}
+
 @main
 @MainActor
 struct MDWriterInvariantTestRunner {
@@ -250,6 +306,7 @@ struct MDWriterInvariantTestRunner {
         await runOpenAIResponsesRequestTests()
         runLocalModelManagerSecurityTests()
         runAppleIntelligenceAvailabilityTests()
+        runNoteSummaryFormatterTests()
 
         if failures.isEmpty {
             print("[PASS] All MDWriter Swift 6 invariant unit tests passed.")

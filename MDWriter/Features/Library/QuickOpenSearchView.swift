@@ -241,24 +241,15 @@ struct QuickOpenSearchView: View {
                 }
             }
             .frame(width: 556)
-            .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(.regularMaterial)
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(panelBackgroundColor)
-                }
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(panelBorderColor, lineWidth: 0.75)
-            )
-            .shadow(
-                color: Color.black.opacity(colorScheme == .dark ? 0.55 : 0.22),
-                radius: 28,
-                x: 0,
-                y: 12
+            .mdGlassSurface(
+                in: RoundedRectangle(cornerRadius: 16, style: .continuous),
+                fallbackMaterial: .regularMaterial,
+                fallbackTint: panelBackgroundColor,
+                borderColor: panelBorderColor,
+                borderWidth: 0.75,
+                shadowColor: Color.black.opacity(colorScheme == .dark ? 0.55 : 0.22),
+                shadowRadius: 28,
+                shadowY: 12
             )
             .padding(.top, 92)
             .padding(.horizontal, 24)

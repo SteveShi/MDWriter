@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [4.5.2] - 2026-12-30
+
+### Improved & Fixed
+- **Native macOS 26+ Liquid Glass Overlays**: Introduced unified `LiquidGlassSurface` / `LiquidGlassContainer` components enabling system `.glassEffect(...)` and `GlassEffectContainer` across floating editor controls and panels (Search & Replace, Ghost Text capsule, Selection AI bar, Inline AI command/diff panel, Inline Entity popover, `[[WikiLink]]` completion, and Quick Open), while keeping native `NSPopover` translucency in Quick Entry and clean Material fallbacks on macOS 14–15.
+- **Note List Sorting & Summary Performance**: Eliminated per-row redundant `O(N log N)` sorting in `NoteListView` and replaced full-document line splitting and repeated Markdown parsing in `NoteRowView` with O(1) early-exit `NoteSummaryFormatter` and `NoteSummaryCache`.
+- **Faster Large-Document Editing (MDEditorKit 2.4.1)**: Upgraded `MDEditorKit` to `2.4.1` for O(1) zero-copy Markdown reconstruction on attachment-free documents, localized line-level incremental highlighting, and zero-allocation fence/math block scanning.
+
+---
+
+### Chinese
+### 优化与修复
+- **macOS 26+ 原生 Liquid Glass 浮层视觉**：新增统一的 `LiquidGlassSurface` / `LiquidGlassContainer` 封装，在 macOS 26+ 上为搜索替换栏、幽灵续写胶囊、选区 AI 工具条、内联 AI 指令与 Diff 面板、内联实体编辑弹窗、`[[WikiLink]]` 补全与快速打开面板启用系统原生 `.glassEffect(...)` 与 `GlassEffectContainer`（菜单栏速记浮窗直接复用原生 `NSPopover` 玻璃表面，macOS 14–15 平滑回退原生 Material）。
+- **笔记列表排序与摘要渲染性能优化**：消除 `NoteListView` 每行重复触发的全量过滤与排序，将 `NoteRowView` 的全文切行与重复 `AttributedString` 解析改为 O(1) 早停摘要提取（`NoteSummaryFormatter`）与 `NoteSummaryCache` 缓存。
+- **大文档编辑性能升级（MDEditorKit 2.4.1）**：升级至 `MDEditorKit 2.4.1`，引入无附件文档 O(1) 零拷贝源码重构、局部行级增量高亮与零分配围栏/数学块缓存扫描。
+
 ## [4.5.1] - 2026-12-29
 
 ### Improved & Fixed

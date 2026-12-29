@@ -751,19 +751,19 @@ struct NoteRowView: View {
         return .clear
     }
 
-    // 使用 AttributedString 进行高保真 Markdown 解析
-    private var summaryAttributedString: AttributedString {
-        let rawSummary = summary(from: note.content)
-        do {
-            return try AttributedString(
-                markdown: rawSummary,
-                options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
-        } catch {
-            return AttributedString(rawSummary)
+    private var cachedSummary: NoteSummaryCache.Entry {
+        NoteSummaryCache.shared.entry(
+            noteKey: String(describing: note.persistentModelID),
+            modifiedAt: note.modifiedAt,
+            contentLength: note.content.utf8.count
+        ) {
+            note.content
         }
     }
 
     var body: some View {
+        let summaryEntry = cachedSummary
+
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -782,9 +782,8 @@ struct NoteRowView: View {
                         .foregroundColor(.secondary.opacity(0.75))
                 }
 
-                let excerpt = summary(from: note.content)
-                if !excerpt.isEmpty {
-                    Text(summaryAttributedString)
+                if !summaryEntry.plain.isEmpty {
+                    Text(summaryEntry.attributed)
                         .font(.system(size: 12))
                         .foregroundColor(.secondary.opacity(isSelected ? 0.92 : 0.80))
                         .lineLimit(2)
@@ -841,13 +840,6 @@ struct NoteRowView: View {
                 isHovered = hovering
             }
         }
-    }
-
-    private func summary(from text: String) -> String {
-        let contentLines = text.split(separator: "\n").filter {
-            !$0.trimmingCharacters(in: .whitespaces).isEmpty && !$0.hasPrefix("#")
-        }
-        return contentLines.prefix(2).joined(separator: " ")
     }
 }
 

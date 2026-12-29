@@ -50,15 +50,16 @@ struct GhostTextSuggestionBar: View {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(.ultraThinMaterial)
-            .background(Color.secondary.opacity(0.08))
-            .cornerRadius(10)
-            .shadow(color: Color.black.opacity(0.12), radius: 6, x: 0, y: 3)
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(Color.primary.opacity(0.08), lineWidth: 0.5)
+            .mdGlassSurface(
+                in: Capsule(),
+                interactive: true,
+                fallbackTint: Color.secondary.opacity(0.08),
+                borderColor: Color.primary.opacity(0.08),
+                shadowColor: Color.black.opacity(0.12),
+                shadowRadius: 6,
+                shadowY: 3
             )
             .transition(.scale(scale: 0.95).combined(with: .opacity))
         }
