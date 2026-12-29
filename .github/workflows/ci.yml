@@ -5,17 +5,39 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macOS runner label'
+        type: choice
+        default: 'macos-26-intel'
+        options:
+          - macos-26-intel
+          - macos-26
+          - macos-15
+          - macos-15-intel
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Invariants, Lint & Swift 6 Unit Tests
-    runs-on: macos-latest
+  invariants:
+    name: Repository Invariants
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
 
       - name: Run Repository Invariant Checks
         run: python3 scripts/check_repo_invariants.py
+
+  verify:
+    name: Lint & Swift 6 Unit Tests
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
 
       - name: Run SwiftLint
         run: |
