@@ -13,6 +13,7 @@ on:
         default: 'macos-26-intel'
         options:
           - macos-26-intel
+          - xcode-27
           - macos-26
           - macos-15
           - macos-15-intel
