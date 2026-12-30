@@ -49,3 +49,4 @@ CODE_REVIEW_FIXES.md
 # XERJ Reference coding
 ref/
 state-ref/
+.codegraph/
