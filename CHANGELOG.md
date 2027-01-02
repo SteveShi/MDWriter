@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [4.5.3] - 2027-01-02
+
+### Improved & Fixed
+- **AI Chat Markdown Rendering**: Rendered assistant and streaming chat replies with `AttributedString(markdown:options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))` via `ChatMarkdownText`, eliminating raw `**` asterisks while preserving newlines and text selection.
+- **AI Chat Quick-Control Toggle Bar Wrapping**: Reused `FlowLayoutLayout` with configurable horizontal/vertical spacing inside `ChatInputView` so all 6 toggle pills wrap cleanly on narrow sidebars without clipping.
+- **Export Preview Toolbar Layout**: Removed cramped fixed widths on the `Export Style` and `Paper Size` pickers in `ExportPreviewView` and raised minimum sheet width to `820pt`, eliminating truncation across both English and Simplified Chinese.
+- **Documentation & Screenshots**: Refreshed `README.md` and `README_ZH.md` with sanitized macOS screenshots and accurate `v4.5.x` feature, theme, shortcut, and dependency references.
+
+---
+
+### Chinese
+### 优化与修复
+- **AI 对话内联 Markdown 渲染**：新增 `ChatMarkdownText` 并复用 `AttributedString(markdown:options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))` 渲染历史回复与流式内容，修复粗体等语法显示字面 `**` 的问题，同时保留换行与划词复制。
+- **AI 对话快捷开关栏自适应换行**：开放现有 `FlowLayoutLayout` 的行列间距参数并在 `ChatInputView` 中复用，确保窄侧栏下全部 6 枚胶囊按钮完整换行展示，消除右侧裁切。
+- **导出预览顶部下拉框排版修复**：移除 `ExportPreviewView` 中 `导出风格` 与 `纸张尺寸` 选择器的过窄固定宽度并调整弹窗最小宽度至 `820pt`，消除中英文界面截断。
+- **文档与实机截图更新**：刷新 `README.md` 与 `README_ZH.md`，补充脱敏实机截图并校准 `v4.5.x` 主题、快捷键、内置工具数量与依赖版本说明。
+
 ## [4.5.2] - 2026-12-30
 
 ### Improved & Fixed

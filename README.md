@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-4.5.2-007AFF.svg?style=flat-square" alt="Version 4.5.2" />
+  <img src="https://img.shields.io/badge/Version-4.5.3-007AFF.svg?style=flat-square" alt="Version 4.5.3" />
   <img src="https://img.shields.io/badge/Platform-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS 14.0+" />
   <img src="https://img.shields.io/badge/Language-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift 6.0" />
   <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20(arm64)-blue.svg?style=flat-square" alt="Apple Silicon Only" />
@@ -30,7 +30,7 @@ MDWriter is a native macOS Markdown writing desk built with **SwiftUI**, **Swift
 
 ## Screenshots
 
-> All screenshots below are captured directly from **MDWriter 4.5.2** running on macOS using public-domain classical literature (*Luo Shen Fu* / 《洛神赋》) with no personal data, paths, or credentials.
+> All screenshots below are captured directly from **MDWriter 4.5.x** running on macOS using public-domain classical literature (*Luo Shen Fu* / 《洛神赋》) with no personal data, paths, or credentials.
 
 <table>
   <tr>
@@ -58,6 +58,11 @@ MDWriter is a native macOS Markdown writing desk built with **SwiftUI**, **Swift
 ---
 
 ## What's New in v4.5.x
+
+### v4.5.3 — AI Chat & Export Preview Polish
+* **Chat Inline Markdown & Wrapping Toggle Bar**: Renders bold/italic/inline code cleanly in persisted and streaming chat bubbles (`ChatMarkdownText`), and wraps all 6 quick-control pills via `FlowLayoutLayout` on narrow sidebars without clipping.
+* **Export Preview Toolbar Layout**: Eliminates truncation on the `Export Style` and `Paper Size` pickers (`minWidth: 820`) across English and Simplified Chinese.
+* **Refreshed Documentation**: Adds sanitized macOS screenshots and aligned `v4.5.x` references across `README.md` and `README_ZH.md`.
 
 ### v4.5.2 — Native macOS 26+ Liquid Glass & Large-Document Performance
 * **Liquid Glass Overlays**: Unified `LiquidGlassSurface` / `LiquidGlassContainer` components apply native `.glassEffect(...)` and `GlassEffectContainer` across floating editor overlays (Find & Replace, Ghost Text capsule, Selection AI bar, Inline AI command/diff panel, Inline Entity popover, `[[WikiLink]]` completion, and Quick Open), with native `NSPopover` translucency in Quick Entry and Material fallbacks on macOS 14–15.

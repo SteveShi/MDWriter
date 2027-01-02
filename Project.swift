@@ -59,8 +59,8 @@ let project = Project(
                     "ENABLE_HARDENED_RUNTIME": "YES",
                     "OTHER_LDFLAGS": ["-framework", "Sparkle"],
                     "CODE_SIGN_ENTITLEMENTS": "MDWriter/App/MDWriter.entitlements",
-                    "MARKETING_VERSION": "4.5.2",
-                    "CURRENT_PROJECT_VERSION": "452"
+                    "MARKETING_VERSION": "4.5.3",
+                    "CURRENT_PROJECT_VERSION": "453"
                 ]
             )
         ),
@@ -86,8 +86,8 @@ let project = Project(
                     "PRODUCT_BUNDLE_IDENTIFIER": "listentotherain.MDWriter.InferenceService",
                     "ENABLE_HARDENED_RUNTIME": "YES",
                     "CODE_SIGN_ENTITLEMENTS": "MDWriterInferenceService/MDWriterInferenceService.entitlements",
-                    "MARKETING_VERSION": "4.5.2",
-                    "CURRENT_PROJECT_VERSION": "452"
+                    "MARKETING_VERSION": "4.5.3",
+                    "CURRENT_PROJECT_VERSION": "453"
                 ]
             )
         )

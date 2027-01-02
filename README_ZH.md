@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/版本-4.5.2-007AFF.svg?style=flat-square" alt="Version 4.5.2" />
+  <img src="https://img.shields.io/badge/版本-4.5.3-007AFF.svg?style=flat-square" alt="Version 4.5.3" />
   <img src="https://img.shields.io/badge/平台-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS 14.0+" />
   <img src="https://img.shields.io/badge/语言-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift 6.0" />
   <img src="https://img.shields.io/badge/架构-Apple%20Silicon%20(arm64)-blue.svg?style=flat-square" alt="Apple Silicon Only" />
@@ -30,7 +30,7 @@ MDWriter 是一款采用 **SwiftUI**、**SwiftData** 与 **TextKit 2**（`MDEdit
 
 ## 界面截图
 
-> 以下截图均直接采集自 macOS 上运行的 **MDWriter 4.5.2** 实机界面，示例文本采用公版古文《洛神赋》，已移除图片元数据，不包含任何个人数据、本地路径或密钥信息。
+> 以下截图均直接采集自 macOS 上运行的 **MDWriter 4.5.x** 实机界面，示例文本采用公版古文《洛神赋》，已移除图片元数据，不包含任何个人数据、本地路径或密钥信息。
 
 <table>
   <tr>
@@ -58,6 +58,11 @@ MDWriter 是一款采用 **SwiftUI**、**SwiftData** 与 **TextKit 2**（`MDEdit
 ---
 
 ## v4.5.x 更新亮点
+
+### v4.5.3 — AI 对话与导出预览细节完善
+* **对话 Markdown 渲染与开关栏换行**：历史回复与流式回复支持内联 Markdown 渲染（`ChatMarkdownText`），窄侧栏下 6 枚快捷开关通过 `FlowLayoutLayout` 自动换行无裁切。
+* **导出预览顶栏防截断**：移除固定窄框并将弹窗最小宽度调至 `820pt`，完整显示中英文 `导出风格` 与 `纸张尺寸`。
+* **文档与截图刷新**：补充脱敏实机截图并同步校准中英文 README。
 
 ### v4.5.2 — macOS 26+ 原生 Liquid Glass 与大文档性能升级
 * **原生 Liquid Glass 浮层**：新增统一的 `LiquidGlassSurface` / `LiquidGlassContainer` 封装，在 macOS 26+ 上为搜索替换栏、幽灵续写胶囊、选区 AI 条、内联 AI 指令/Diff 面板、内联实体编辑弹窗、`[[WikiLink]]` 补全与快速打开启用系统 `.glassEffect(...)` 与 `GlassEffectContainer`（速记浮窗复用原生 `NSPopover` 质感，macOS 14–15 平滑回退 Material）。
