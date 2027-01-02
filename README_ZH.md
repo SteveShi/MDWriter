@@ -1,101 +1,143 @@
-# <img src="images/icon.png" width="48" height="48" style="vertical-align:middle"> MDWriter
+# MDWriter
 
 <p align="center">
-  <img src="MDWriter/Assets.xcassets/AppIcon.appiconset/mac_1024x1024@1x.png" alt="MDWriter Icon" width="128" />
+  <img src="MDWriter/Assets.xcassets/AppIcon.appiconset/mac_1024x1024@1x.png" alt="MDWriter Icon" width="112" />
 </p>
 
 <p align="center">
-  <b>一款专为 macOS 打造的专业、原生、本地优先 Markdown 写作台。</b><br/>
+  <b>专为 macOS 打造的原生态、本地优先 Markdown 写作台。</b><br/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/平台-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS" />
-  <img src="https://img.shields.io/badge/语言-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift" />
+  <img src="https://img.shields.io/badge/版本-4.5.2-007AFF.svg?style=flat-square" alt="Version 4.5.2" />
+  <img src="https://img.shields.io/badge/平台-macOS%2014.0+-000000.svg?style=flat-square&logo=apple" alt="Platform macOS 14.0+" />
+  <img src="https://img.shields.io/badge/语言-Swift%206.0-F05138.svg?style=flat-square&logo=swift" alt="Language Swift 6.0" />
   <img src="https://img.shields.io/badge/架构-Apple%20Silicon%20(arm64)-blue.svg?style=flat-square" alt="Apple Silicon Only" />
-  <img src="https://img.shields.io/badge/协议-MPL%202.0-green.svg?style=flat-square" alt="License MPL" />
+  <img src="https://img.shields.io/badge/协议-MPL%202.0-green.svg?style=flat-square" alt="License MPL 2.0" />
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a>
+</p>
+
+MDWriter 是一款采用 **SwiftUI**、**SwiftData** 与 **TextKit 2**（`MDEditorKit`）纯原生打造的 macOS Markdown 写作台。面向沉浸式长文创作与个人知识管理，将克制的三栏写作空间与本地优先 AI（Ollama、LM Studio、MLX 及进程隔离的离线 XPC 微模型）、`[[WikiLinks]]` 双向链接、端侧 Vision OCR、外部文件夹挂载、离线 LaTeX 公式和出版级 PDF/HTML/长图导出融为一体。
+
+<p align="center">
+  <img src="images/screenshots/editor-workspace.png" alt="MDWriter 三栏写作界面，含原地 Markdown 渲染与 macOS 26+ Liquid Glass 工具栏" width="900" />
 </p>
 
 ---
-[English](./README.md)
 
-MDWriter 是一款专为 macOS 深度定制的现代、沉浸且功能完备的原生 Markdown 写作台，完全采用 SwiftUI、SwiftData 和 TextKit 2 原生打造。围绕沉浸式长文创作与个人知识管理设计，将纯粹安静的写作环境与本地优先 AI 智能、双向链接、端侧多模态 OCR、外部本地文件夹挂载及全功能出版级排版工作流融为一体。
+## 界面截图
 
----
+> 以下截图均直接采集自 macOS 上运行的 **MDWriter 4.5.2** 实机界面，示例文本采用公版古文《洛神赋》，已移除图片元数据，不包含任何个人数据、本地路径或密钥信息。
 
-## ✨ v4.5 重大更新特性
-
-### 🚀 OpenAI `/v1/responses` 双协议升级与独立 XPC 离线 Qwen3-0.6B 续写
-* **OpenAI `/v1/responses` 流式协议与自动协商**：原生兼容 `/v1/responses` 与 `/v1/chat/completions` 双协议，支持端点能力自动探测与无痛降级、流式思考摘要、多轮函数工具调用与可选 API Key 鉴权，无缝适配新版 Ollama、vLLM、LM Studio 与 OpenRouter。
-* **免安装离线微模型幽灵续写（独立 MLX XPC 子进程）**：应用内一键按需下载可选 MLX 4-bit 微模型（`mlx-community/Qwen3-0.6B-4bit` 约 340 MB 或 `mlx-community/Qwen3.5-0.8B-MLX-4bit` 约 480 MB，支持 Hugging Face / HF-Mirror 国内镜像与 SHA-256 校验），权重加载与推理完全隔离在独立的 `MDWriterInferenceService.xpc` 子进程中运行。无需安装 Ollama、断网即用，同时确保主编辑器进程零崩溃风险与空闲自动释放显存。
-* **悬浮式文库快速打开 (`⇧⌘O`)**：居中悬浮检索面板，支持文稿库与当前分组范围切换、层级路径与摘要预览、回车打开与 `⌘↩` 定位到分组。
-* **Apple Silicon (`arm64`) 专属构建**：自 v4.5.0 起，MDWriter 全面转向 Apple Silicon（M1 及更新机型）原生构建以启用 MLX Metal 加速，不再提供 Intel (`x86_64`) 构建（Intel 机型请继续使用 v4.0.1）。
-
-### ⚡️ 编辑器内联 AI 助手与可视化 Diff 审阅 (`⌘K`)
-* **光标悬浮指令栏**：在编辑器任意位置按下 `⌘K` 瞬间呼出 Apple 原生毛玻璃指令输入框。预设 8 项高频写作动作（润色、精简、扩写、语法纠错、双向翻译、商务语气、休闲语气、段落续写），或输入自然语言自由交互。
-* **选区悬浮胶囊工具条**：划选任意文本，智能浮现流体动作胶囊，一键翻译、提炼或唤起 `⌘K`。
-* **红绿行级 Diff 审阅卡片**：AI 生成的修改建议以行级红绿对比卡片直观呈现，支持字符/字数增减实时统计、统一视图与左右分栏切换，按下 `⏎` 采纳、`Esc` 放弃或 `⌘R` 重试，采纳前全自动创建去重版本安全快照。
-
-### 🔍 本地向量语义检索 (Local RAG) 与 [[WikiLinks]] 双向知识网络
-* **端侧句子向量语义检索 (Local RAG)**：完全基于 Apple 原生 `NaturalLanguage` 框架（中文 640 维、英文 512 维句子嵌入向量），实现全库段落级向量切片、增量内存缓存与关键字混合加权重排序（Hybrid Fusion），无需任何外部网络或第三方服务。
-* **自主知识调用工具链**：AI 助手可在对话中自主调用 `semantic_search_library` 检索全库知识片段，并生成带匹配度与 `mdwriter://note/<id>` 的可点击跳转深度链接。
-* **`[[WikiLinks]]` 双链与反向链接面板**：支持类似 Obsidian 的双向文档链接，输入 `[[文档标题]]` 即可跳转或一键创建新笔记。右侧大纲面板新增专属 Links Tab，实时检索引用当前文档的全部反向链接及上下文摘录。
-
-### 👁️ 本地多模态视觉 OCR 与 Ghost Text 实时续写
-* **Apple Vision 端侧多模态 OCR**：基于 Apple 原生 `VNRecognizeTextRequest` 框架，毫秒级离线高精度识别图片与 PDF 中的中英文，新增 `ocr_image_content` 工具，内置 Tool Calling 工具链扩充至 **29 个**。
-* **Ghost Text 实时写作预测**：输入停顿 1.2s 自动防抖触发，智能结合上下文预测生成后续语句，以优雅半透明胶囊悬浮于底部，按下 **`Tab ⇥`** 键瞬间采纳。
-
-### 📂 外部本地文件夹直接挂载与菜单栏全局速记
-* **外部文件夹原地读写 (External Folders)**：利用系统 `Security-Scoped Bookmark` 挂载本地任意 Markdown 目录（如博客仓库、笔记文件夹）。磁盘修改双向自动同步，应用内编辑原子防抖写回磁盘对应 `.md` 文件。
-* **菜单栏全局速记窗口 (`⌥⇧N`)**：常驻 macOS 系统菜单栏（`NSStatusItem`）笔墨图标，随时呼出极简毛玻璃卡片，按下 `⌘⏎` 瞬间保存至收集箱并自动收起。
-* **CoreSpotlight 系统级搜索索引**：笔记标题、正文与标签全自动接入 macOS Spotlight 聚焦搜索，在系统任意位置搜索文档关键词，点击通过深度链接一键唤醒 MDWriter 并打开目标笔记。
-* **macOS App Intents 快捷指令**：深度集成系统快捷指令（Shortcuts）与 Siri，提供新建笔记、搜索笔记、追加文本等系统动作。
-
-### 🧮 LaTeX 数学公式、Mermaid 图表渲染与多文档合订导出
-* **KaTeX & Mermaid 原生解析渲染**：行内与独立块数学公式（`$...$`, `$$...$$`）以及 Mermaid 流程图/时序图在导出 PDF、长图及预览中原生渲染为清晰矢量图。
-* **多文档合订本导出 (Book Mode)**：支持按文件夹或手动排序，将多篇独立文档一键合并为包含规范总目录、层级章节标题与分隔线的完整合订部长文。
-* **社交长图分享卡片**：一键生成精致排版的高清社交分享卡片图，支持主题色彩自适应。
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="images/screenshots/quick-open.png" alt="Liquid Glass 悬浮式快速打开面板" /><br/>
+      <sub><b>悬浮式快速打开（⇧⌘O）</b> — Liquid Glass 质感全库检索面板</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="images/screenshots/inline-ai.png" alt="Liquid Glass 内联 AI 指令栏浮层" /><br/>
+      <sub><b>内联 AI 指令栏（⌘K）</b> — 贴合光标位置的悬浮编辑指令栏</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="images/screenshots/dashboard-inspector.png" alt="右侧仪表盘检查面板" /><br/>
+      <sub><b>仪表盘面板（⌘4）</b> — 概览、统计、大纲、双链、媒体与笔记</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="images/screenshots/export-preview.png" alt="出版级导出预览窗口" /><br/>
+      <sub><b>导出预览</b> — 矢量 PDF、HTML 与社交长图，内置 6 套排版风格</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🛠 核心功能矩阵
+## v4.5.x 更新亮点
 
-### 🧠 本地优先 AI 与本地大模型集成
-* **通用本地模型引擎支持**：全量支持 Ollama、LM Studio、oMLX、llama.cpp、MLX、Jan 及自定义 OpenAI 兼容接口，数据 100% 本地运行不上云。
-* **AI 对话面板 (`⇧⌘L`)**：右侧独立对话面板，支持多模型秒级切换、与笔记深度绑定的持久化会话历史，以及流式思考过程折叠 (`<think>`)。
-* **29 个内置 Tool Calling 工具箱**：大模型可操控选区文本、管理文稿库笔记与文件夹、读取大纲、管理版本快照、检索向量切片及提取图片文本。
-* **Model Context Protocol (MCP) 扩展支持**：基于 `mcp-swift-sdk @ 0.12.1` 实现原生 MCP 宿主，提供文件系统、网页抓取、Puppeteer 等预设扩展。
-* **多引擎隐私网络搜索**：支持 DuckDuckGo（内置免 Key）、SearXNG、Brave、Tavily、Exa、Google、Bing 等 7 大搜索引擎，附带搜索来源引用卡片。
+### v4.5.2 — macOS 26+ 原生 Liquid Glass 与大文档性能升级
+* **原生 Liquid Glass 浮层**：新增统一的 `LiquidGlassSurface` / `LiquidGlassContainer` 封装，在 macOS 26+ 上为搜索替换栏、幽灵续写胶囊、选区 AI 条、内联 AI 指令/Diff 面板、内联实体编辑弹窗、`[[WikiLink]]` 补全与快速打开启用系统 `.glassEffect(...)` 与 `GlassEffectContainer`（速记浮窗复用原生 `NSPopover` 质感，macOS 14–15 平滑回退 Material）。
+* **笔记列表排序与摘要缓存**：消除 `NoteListView` 每行重复的全量排序，通过 O(1) 早停 `NoteSummaryFormatter` 与 `NoteSummaryCache` 提升大文库滚动流畅度。
+* **MDEditorKit 2.4.1**：无附件文档实现 O(1) 零拷贝源码重构，支持局部行级增量高亮与零分配围栏/数学块扫描。
 
-### ✍️ 沉浸式原生 Markdown 编辑器
-* **排版至上**：针对英文与中日韩 (CJK) 文字定制的行高、段落间距与字体渲染规范。
-* **8 款精选主题**：Pure, Solarized Light/Dark, GitHub, Dracula, Nord, Monokai, Night Owl。
-* **打字机模式**：使当前光标所在行始终居中呈现，沉浸创作。
-* **MarkX 引擎**：基于 TextKit 2 的高性能原生行内 Markdown 渲染，告别臃肿的 Web 视图。
+### v4.5.1 — Apple 智能可用性检测与自动降级
+* **精确状态探测**：`AppleIntelligenceAvailability` 准确区分设备/地区暂未开放第三方调用（如中国大陆 `FoundationModels` 门控）、系统设置未启用、模型准备中与系统版本不满足。
+* **干净自适应界面**：不可用时自动隐藏仪表盘中的 Apple 智能标签页，设置页对应选项置灰并说明原因；统一采用官方 `apple.intelligence` SF Symbol，并支持无历史污染地自动降级至已配置的本地 LLM 引擎。
 
-### 📚 库与组织管理
-* **SwiftData 数据库驱动**：现代化 SQLite 数据库架构，带来瞬间检索与可靠的数据完整性。
-* **经典三栏式导航**：在分类列表、笔记目录与编辑区域之间自由切换。
-* **全功能标签系统**：实时统计标签引用频次，点击即可秒级筛选。
-* **文档置顶与模版库**：将关键文稿一键置顶于列表首位，支持从预设模版快速创建新笔记。
-* **多重安全快照与备份**：AI 修改前自动去重版本快照、全库 AES-256 加密备份导出 (`.mdwbk`) 与 Dropbox 端到端加密 (E2EE) 云端同步。
+### v4.5.0 — `/v1/responses` 双协议、离线 XPC MLX 与快速打开
+* **OpenAI `/v1/responses` 双协议**：自动协商 `/v1/responses` 与 `/v1/chat/completions` 并缓存降级结果，支持流式思考摘要、多轮函数工具调用与可选 API Key 鉴权（适配 Ollama、vLLM、LM Studio 与 OpenRouter）。
+* **免安装离线微模型幽灵续写（独立 XPC MLX 子进程）**：支持应用内按需下载 `mlx-community/Qwen3-0.6B-4bit`（约 340 MB）或 `mlx-community/Qwen3.5-0.8B-MLX-4bit`（约 480 MB），提供 Hugging Face / HF-Mirror 国内镜像与 SHA-256 校验；完全隔离在独立的 `MDWriterInferenceService.xpc` 子进程中运行，保障主进程稳定并在空闲时自动释放显存。
+* **悬浮式文库快速打开（`⇧⌘O`）**：居中检索面板，支持文稿库与当前分组切换、路径与清理后的摘要预览、`↩` 打开与 `⌘↩` 在分组中定位。
+* **Apple Silicon 专属（`arm64`）**：全面面向 M1 及更新机型以启用原生 MLX Metal 加速；不再提供 Intel（`x86_64`）构建（Intel 用户请使用 v4.0.1）。
 
 ---
 
-## 🚀 安装指南
+## 核心功能
+
+### 原生 TextKit 2 编辑器（`MDEditorKit 2.4.1`）
+* **原地行内 Markdown 样式**：纯 TextKit 2 原生渲染，支持行首语法标记悬挂缩进（Outdent Tags）、智能成对符号补全与越过、空配对退格清理、列表/引用自动续行与有序列表重排，以及中文斜体倾斜渲染（`.obliqueness`）。
+* **离线原生 LaTeX 数学公式**：基于 CoreGraphics 实时矢量渲染行内（`$...$`）与块级（`$$...$$`）公式，支持光标避让源码编辑，零 WebView 开销。
+* **内联实体编辑与 `[[WikiLink]]` 自动补全**：通过浮窗原地编辑链接、图片与实时预览公式（`⌘E`）；输入 `[[` 即时联想或创建关联笔记。
+* **上下文感知底部快捷栏**：全宽贴底停靠，随光标位置动态切换快捷动作，配合可搜索的键盘命令面板（`···` / `⌘\`）。
+* **专注与打字机模式**：零重排专注模式（关闭 / 按句 / 按段）、当前行背景带、打字机锚点与滚轮浏览暂停、两段式行首跳转（`⌘←`）及段落上下移动（`⌥⌘↑` / `⌥⌘↓`）。
+* **系统外观与 8 套双模式写作主题**：支持 **跟随系统**、**亮色**、**暗色** 三种外观；内置 **默认**、**暖书纸（Warm Paper）**、**柔灰专注（Studio Gray）**、**极简单色（Monochrome）**、**D22**、**Solarized**、**Yosemite** 与 **Nord** 共 8 套精调亮/暗双色板主题。
+
+### 本地优先 AI、RAG 与视觉 OCR
+* **通用本地大模型引擎**：原生适配 Ollama、LM Studio、oMLX、llama.cpp、MLX（`mlx-lm`）、Jan 及自定义 OpenAI 兼容服务端。
+* **内联 AI 与行级 Diff 审阅（`⌘K`）**：内置 8 项预设动作（润色、精简、扩写、语法纠错、翻译、商务语气、休闲语气、续写）与自由指令，配备选区悬浮胶囊、红绿行级 Diff 卡片与字数增减统计，支持 `⏎` 采纳 / `Esc` 放弃 / `⌘R` 重试及修改前自动去重快照。
+* **AI 对话面板（`⇧⌘L`）**：笔记绑定持久化 SwiftData 会话历史、`<think>` 思考过程折叠、`@Note` / `@Folder` / `@Memo` 上下文引用，以及深度思考、联网搜索、MCP、文档上下文层级与 Vision OCR 快捷开关。
+* **29 个内置 Tool Calling 工具**：覆盖文档编辑、文稿库管理、大纲读取、格式插入、快照与对比、网页搜索与抓取、文档导出、MCP 管理、向量语义检索（`semantic_search_library`）及离线 OCR（`ocr_image_content`）。
+* **端侧本地 RAG（`NaturalLanguage`）**：基于 Apple 系统句子向量的段落级切片缓存与关键字混合重排序，完全本地运行。
+* **Ghost Text 实时续写**：输入停顿后自动触发本地微模型续写建议，按 `Tab` 一键采纳。
+* **MCP 宿主与隐私搜索**：基于 `mcp-swift-sdk @ 0.12.1` 的原生 stdio MCP 客户端，内置 **DuckDuckGo**、**SearXNG**、**Brave**、**Tavily**、**Exa**、**Google**、**Bing** 7 大搜索引擎。
+
+### 文稿库、系统集成与出版级导出
+* **三栏导航与仪表盘（`⌘4`）**：SwiftData SQLite 存储，支持文件夹、标签计数、置顶、模板与版本快照；右侧仪表盘提供 **概览、统计、大纲、链接/反链、媒体、笔记** 6 大标签页（环境支持时自动显示 **Apple 智能** 标签页）。
+* **外部文件夹挂载**：基于 Security-Scoped Bookmark 双向同步本地 Markdown 目录，编辑器修改原子防抖写回磁盘。
+* **系统级集成**：菜单栏全局速记（`⌥⇧N`）、CoreSpotlight 系统搜索与 `mdwriter://` 深度链接、macOS App Intents 与快捷指令。
+* **出版级导出预览**：内置 6 套排版风格（**Swiss**、**Academic**、**Manuscript**、**Editorial**、**Business**、**跟随编辑器主题**）与 **A4 / US Letter** 纸张尺寸；基于原生 `WKWebView` 分页输出高清矢量 PDF（内嵌离线 LaTeX 与 Base64 本地图片），同时支持 HTML、富文本（Word）、Markdown、多文档合订本（Book Mode）与社交长图卡片。
+* **加密备份与同步**：支持 AES-256-GCM 全库加密备份（`.mdwbk`，PBKDF2 + Keychain）及 Dropbox 端到端加密（E2EE）同步。
+
+---
+
+## 常用快捷键
+
+| 功能 | 快捷键 |
+| :--- | :--- |
+| 新建文稿 / 新建分组 | `⌘N` / `⇧⌘N` |
+| 菜单栏全局速记 | `⌥⇧N` |
+| 悬浮式快速打开 | `⇧⌘O` |
+| 内联 AI 助手 | `⌘K` |
+| AI 对话面板 | `⇧⌘L` |
+| 编辑光标处链接或公式 | `⌘E` |
+| 显示全部标记 / 命令面板 | `⌘\` |
+| 行内公式 / 块级公式 | `⌃⌘M` / `⌃⇧⌘M` |
+| 段落上移 / 下移 | `⌥⌘↑` / `⌥⌘↓` |
+| 切换文稿库 / 仪表盘 | `⌘1` / `⌘4` |
+| 查找 / 查找与替换 | `⌘F` / `⌥⌘F` |
+| 快捷键速查面板 | `⌘/` |
+
+---
+
+## 安装指南
 
 ### 下载预编译应用
-从 [Releases](https://github.com/SteveShi/MDWriter/releases) 页面获取最新的 **Apple Silicon (`arm64`)** 预编译应用。
+前往 [Releases](https://github.com/SteveShi/MDWriter/releases) 下载最新的 **Apple Silicon（`arm64`）** 构建。
 
-> **系统要求（v4.5+）：** 仅支持配备 Apple Silicon（M1 及以上）芯片的 Mac 与 macOS 14.0+。自 v4.5.0 起已停止支持 Intel (`x86_64`) 芯片，Intel 用户请下载 v4.0.1。
+> **系统要求（v4.5+）：** Apple Silicon Mac（M1 及以上）与 macOS 14.0+。Intel（`x86_64`）机型请使用 v4.0.1。
 
-### Homebrew 安装
+### Homebrew Cask
 ```bash
 brew tap SteveShi/tap
 brew install --cask mdwriter
 ```
 
 ### 源码编译
-**系统要求：** Apple Silicon Mac、macOS 14.0+、Xcode 16.0+、[Tuist](https://tuist.io/)。
+**环境要求：** Apple Silicon Mac、macOS 14.0+、Xcode 16.0+、[Tuist](https://tuist.io/)。
 
 ```bash
 git clone https://github.com/SteveShi/MDWriter.git
@@ -106,18 +148,18 @@ xcodebuild -workspace MDWriter.xcworkspace -scheme MDWriter -configuration Debug
 
 ---
 
-## 📦 技术栈
+## 技术栈
 
-- **SwiftUI & SwiftData**：macOS 原生声明式界面与现代化持久化体系。
-- **MDEditorKit**：基于 TextKit 2 构建的高性能 Markdown 原地行内编辑组件。
-- **Apple NaturalLanguage & Vision**：端侧句子向量嵌入与离线文本多模态识别。
-- **Apple AppIntents & CoreSpotlight**：系统快捷指令与 Spotlight 聚焦搜索集成。
-- **Apple MLX (`mlx-swift-lm`) + 独立 XPC Service**：隔离运行的端侧 Qwen3-0.6B 离线续写子进程，确保主进程零推理库依赖与崩溃隔离。
-- **mcp-swift-sdk**：Model Context Protocol 客户端标准实现。
-- **Sparkle 2**：流畅的原生 macOS 自动更新与双语更新日志发布机制。
+- **SwiftUI & SwiftData**：macOS 原生界面与 SQLite 持久化（`Swift 6.0` 严格并发）。
+- **MDEditorKit（`2.4.1+`）**：基于 TextKit 2 的原地 Markdown 编辑引擎与离线 CoreGraphics LaTeX 数学渲染。
+- **Apple MLX（`mlx-swift-lm 3.33.0+`）& `swift-transformers (1.1.0+)`**：独立进程 `MDWriterInferenceService.xpc` 离线续写运行时。
+- **Apple NaturalLanguage & Vision**：端侧语义向量 RAG 与离线 OCR。
+- **Apple AppIntents & CoreSpotlight**：系统快捷指令与 Spotlight 索引。
+- **mcp-swift-sdk（`0.12.1+`）**：Model Context Protocol 宿主实现。
+- **Sparkle（`2.9.4+`）**：原生应用内自动更新。
 
 ---
 
-## 📄 授权协议
+## 授权协议
 
 MDWriter 基于 **Mozilla Public License 2.0 (MPL-2.0)** 开源协议分发。

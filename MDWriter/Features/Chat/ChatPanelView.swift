@@ -53,7 +53,7 @@ struct ChatPanelView: View {
                                         }
 
                                         if !parsedStream.answer.isEmpty || parsedStream.thinking == nil {
-                                            Text(parsedStream.answer.isEmpty ? llmService.currentStreamingText : parsedStream.answer)
+                                            ChatMarkdownText.render(parsedStream.answer.isEmpty ? llmService.currentStreamingText : parsedStream.answer)
                                                 .font(.system(size: 13))
                                                 .lineSpacing(3)
                                         }

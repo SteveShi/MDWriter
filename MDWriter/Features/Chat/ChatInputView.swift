@@ -31,9 +31,8 @@ struct ChatInputView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            // MARK: - Quick Control Toggles Bar (Horizontal Scrollable Capsule Pills)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
+            // MARK: - Quick Control Toggles Bar (Wrapping Capsule Pills)
+            FlowLayoutLayout(horizontalSpacing: 6, verticalSpacing: 6) {
                     // 1. Thinking Toggle (Purple semantic)
                     TogglePill(
                         icon: "brain",
@@ -191,10 +190,10 @@ struct ChatInputView: View {
                     }
                     .buttonStyle(.plain)
                     .help(LocalizedStringKey("Extract text from image using on-device OCR"))
-                }
-                .padding(.horizontal, 2)
-                .padding(.vertical, 2)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 2)
+            .padding(.vertical, 2)
 
             // Input Area
             HStack(alignment: .bottom, spacing: 8) {

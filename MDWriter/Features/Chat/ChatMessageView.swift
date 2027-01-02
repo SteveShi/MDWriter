@@ -91,6 +91,19 @@ struct ThinkingBlockView: View {
     }
 }
 
+/// Renders inline Markdown formatting cleanly in chat bubbles while preserving newlines.
+enum ChatMarkdownText {
+    static func render(_ raw: String) -> Text {
+        if let attributed = try? AttributedString(
+            markdown: raw,
+            options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        ) {
+            return Text(attributed)
+        }
+        return Text(raw)
+    }
+}
+
 struct ChatMessageView: View {
     let message: ChatMessage
     @ObservedObject var controller: EditorController
@@ -147,7 +160,7 @@ struct ChatMessageView: View {
             }
 
             if !parsed.answer.isEmpty || parsed.thinking == nil {
-                Text(parsed.answer.isEmpty ? message.content : parsed.answer)
+                ChatMarkdownText.render(parsed.answer.isEmpty ? message.content : parsed.answer)
                     .font(.system(size: 13))
                     .lineSpacing(3)
                     .textSelection(.enabled)

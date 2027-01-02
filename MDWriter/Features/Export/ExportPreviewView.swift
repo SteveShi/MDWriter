@@ -74,9 +74,9 @@ struct ExportPreviewView: View {
                         }
                     }
                     .pickerStyle(.segmented)
-                    .frame(maxWidth: 320)
+                    .frame(maxWidth: 300)
 
-                    Spacer()
+                    Spacer(minLength: 12)
 
                     // 出版导出风格选择器（与编辑器配色解耦）
                     Picker(LocalizedStringKey("Export Style"), selection: $selectedStyleRaw) {
@@ -86,7 +86,7 @@ struct ExportPreviewView: View {
                         }
                     }
                     .pickerStyle(.menu)
-                    .frame(width: 155)
+                    .fixedSize(horizontal: true, vertical: false)
 
                     if mode == .pdf {
                         Picker(LocalizedStringKey("Paper Size"), selection: $selectedPaperRaw) {
@@ -95,7 +95,7 @@ struct ExportPreviewView: View {
                             }
                         }
                         .pickerStyle(.menu)
-                        .frame(width: 105)
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                 }
                 .padding(.horizontal, 20)
@@ -204,7 +204,7 @@ struct ExportPreviewView: View {
                 }
             }
         }
-        .frame(minWidth: 740, minHeight: 780)
+        .frame(minWidth: 820, minHeight: 780)
         .fileExporter(
             isPresented: $showPDFExporter,
             document: ExportPDFDocument(data: pdfData ?? Data()),

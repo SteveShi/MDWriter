@@ -75,8 +75,8 @@ struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.
 }
 
 struct FlowLayoutLayout: Layout {
-    private let horizontalSpacing: CGFloat = 0
-    private let verticalSpacing: CGFloat = 0
+    var horizontalSpacing: CGFloat = 0
+    var verticalSpacing: CGFloat = 0
 
     func sizeThatFits(
         proposal: ProposedViewSize,
