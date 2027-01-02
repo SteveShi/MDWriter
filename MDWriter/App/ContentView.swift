@@ -368,14 +368,21 @@ struct ContentView: View {
                 // 4. 导出
                 Menu {
                     Button(action: { showExportPreview = true }) {
-                        Label(LocalizedStringKey("Export Preview (PDF / Image)..."), systemImage: "doc.viewfinder")
+                        Label(LocalizedStringKey("Export Preview (PDF / HTML / Image)..."), systemImage: "doc.viewfinder")
                     }
                     Divider()
+                    Button(action: { export(as: .markdownDocument) }) {
+                        Label(LocalizedStringKey("Markdown"), systemImage: "text.alignleft")
+                    }
+                    Button(action: { exportCurrentNoteWithImages() }) {
+                        Label(LocalizedStringKey("Markdown with Images..."), systemImage: "photo.on.rectangle.angled")
+                    }
                     Button(action: { export(as: .rtf) }) {
                         Label(LocalizedStringKey("Rich Text (Word)"), systemImage: "doc.richtext")
                     }
-                    Button(action: { export(as: .markdownDocument) }) {
-                        Label(LocalizedStringKey("Markdown"), systemImage: "text.alignleft")
+                    Divider()
+                    Button(action: { printCurrentNote() }) {
+                        Label(LocalizedStringKey("Print..."), systemImage: "printer")
                     }
                 } label: {
                     Image(systemName: "square.and.arrow.up")
@@ -486,6 +493,16 @@ struct ContentView: View {
                 inlineAIController.toggle(from: editorController)
             }
         }
+        .modifier(
+            EditorExportCommandModifier(
+                hasNote: note != nil,
+                onExportPreview: { showExportPreview = true },
+                onExportMarkdown: { export(as: .markdownDocument) },
+                onExportMarkdownWithImages: exportCurrentNoteWithImages,
+                onExportRTF: { export(as: .rtf) },
+                onPrint: printCurrentNote
+            )
+        )
         .modifier(
             EditorFormatCommandModifier(
                 hasNote: note != nil,
@@ -621,6 +638,36 @@ struct ContentView: View {
         }
     }
 
+    /// 打印当前笔记（复用 ExportService 的 WKWebView 渲染 + 原生打印面板）。
+    private func printCurrentNote() {
+        guard let note = note else { return }
+        ExportService.shared.printDocument(text: note.content, title: note.title)
+    }
+
+    /// 导出当前笔记为 Markdown 包：用户选择目标目录，
+    /// 在其下新建以笔记标题命名的子目录并写入 `<title>.md` + `images/`。
+    private func exportCurrentNoteWithImages() {
+        guard let note = note else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+
+        panel.begin { response in
+            guard response == .OK, let directory = panel.url else { return }
+            let folderName = ExportService.shared.sanitizeFilename(
+                note.title, fallback: String(localized: "Untitled"))
+            let destFolder = directory.appendingPathComponent(folderName, isDirectory: true)
+            do {
+                try ExportService.shared.exportNoteWithImages(note: note, to: destFolder)
+                NSWorkspace.shared.activateFileViewerSelecting([destFolder])
+            } catch {
+                print("Export with images failed: \(error.localizedDescription)")
+            }
+        }
+    }
+
     private func updateInfo() {
         guard let content = note?.content else {
             self.headers = []
@@ -639,85 +686,38 @@ struct ContentView: View {
     }
 }
 
-// 辅助：用于导出 Markdown 包（包含图片）
-struct MarkdownPackageDocument: FileDocument {
-    var text: String
+// MARK: - Editor Export & Print Command Notifications Modifier
 
-    init(text: String) {
-        self.text = text
-    }
+private struct EditorExportCommandModifier: ViewModifier {
+    let hasNote: Bool
+    let onExportPreview: () -> Void
+    let onExportMarkdown: () -> Void
+    let onExportMarkdownWithImages: () -> Void
+    let onExportRTF: () -> Void
+    let onPrint: () -> Void
 
-    static var readableContentTypes: [UTType] { [.folder] }  // 导出为文件夹
-
-    init(configuration: ReadConfiguration) throws {
-        self.text = ""
-    }
-
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        // 1. 创建根目录 Wrapper
-        let rootWrapper = FileWrapper(directoryWithFileWrappers: [:])
-
-        // 2. 处理文本内容，替换图片路径，并收集需要复制的图片
-        var processedText = text
-        var imagesToCopy: [String] = []
-
-        let pattern = #"!\[(.*?)\]\((.*?)\)"#
-        let regex = try NSRegularExpression(pattern: pattern, options: [])
-        let nsString = text as NSString
-        let matches = regex.matches(
-            in: text, options: [], range: NSRange(location: 0, length: nsString.length))
-
-        // 倒序替换以保持 Range 正确
-        for match in matches.reversed() {
-            let imagePath = nsString.substring(with: match.range(at: 2))
-            // 如果是本地文件名 (不包含 / 且不是 http)
-            if !imagePath.contains("/") && !imagePath.lowercased().hasPrefix("http") {
-                imagesToCopy.append(imagePath)
-
-                // 获取 Alt Text
-                let altText = nsString.substring(with: match.range(at: 1))
-
-                // 替换为相对路径
-                let replacement = "![\(altText)](images/\(imagePath))"
-                if let range = Range(match.range, in: processedText) {
-                    processedText.replaceSubrange(range, with: replacement)
-                }
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .exportPreview)) { _ in
+                guard hasNote else { return }
+                onExportPreview()
             }
-        }
-
-        // 3. 添加主文本文件 (index.md)
-        if let textData = processedText.data(using: .utf8) {
-            let textWrapper = FileWrapper(regularFileWithContents: textData)
-            textWrapper.preferredFilename = "index.md"
-            rootWrapper.addFileWrapper(textWrapper)
-        }
-
-        // 4. 创建 images 文件夹并复制图片
-        if !imagesToCopy.isEmpty {
-            let imagesDirWrapper = FileWrapper(directoryWithFileWrappers: [:])
-            imagesDirWrapper.preferredFilename = "images"
-
-            // 获取 Documents/Images 目录 (手动获取以避免 Actor 隔离问题)
-            let documentsURL = FileManager.default.urls(
-                for: .documentDirectory, in: .userDomainMask
-            ).first
-            let imagesDirURL = documentsURL?.appendingPathComponent("Images")
-
-            for filename in imagesToCopy {
-                if let imagesDirURL = imagesDirURL {
-                    let imageURL = imagesDirURL.appendingPathComponent(filename)
-                    if let imageData = try? Data(contentsOf: imageURL) {
-                        let imageWrapper = FileWrapper(regularFileWithContents: imageData)
-                        imageWrapper.preferredFilename = filename
-                        imagesDirWrapper.addFileWrapper(imageWrapper)
-                    }
-                }
+            .onReceive(NotificationCenter.default.publisher(for: .exportMarkdown)) { _ in
+                guard hasNote else { return }
+                onExportMarkdown()
             }
-
-            rootWrapper.addFileWrapper(imagesDirWrapper)
-        }
-
-        return rootWrapper
+            .onReceive(NotificationCenter.default.publisher(for: .exportMarkdownWithImages)) { _ in
+                guard hasNote else { return }
+                onExportMarkdownWithImages()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .exportRTF)) { _ in
+                guard hasNote else { return }
+                onExportRTF()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .printDocument)) { _ in
+                guard hasNote else { return }
+                onPrint()
+            }
     }
 }
 

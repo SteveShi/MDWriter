@@ -17,9 +17,25 @@ struct WhatsNewItem: Identifiable {
 struct WhatsNewSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
-    let title: String = String(localized: "What's New in MDWriter 4.5")
+    let title: String = String(localized: "What's New in MDWriter 4.6")
 
     let features: [WhatsNewItem] = [
+        WhatsNewItem(
+            icon: "arrow.triangle.2.circlepath.circle",
+            title: String(localized: "Multi-Provider Cloud Sync"),
+            subtitle: String(
+                localized:
+                    "Bidirectional sync across Cloud Folders (iCloud Drive, Dropbox, OneDrive, Google Drive), WebDAV, S3-compatible storage, Git repositories, and Dropbox API."
+            )
+        ),
+        WhatsNewItem(
+            icon: "externaldrive.badge.checkmark",
+            title: String(localized: "Unified Backup v4 & Export Hub"),
+            subtitle: String(
+                localized:
+                    "Conflict-safe library backups with embedded images, automatic safety snapshots, native printing (⌘P), and full-library Markdown folder or book exports."
+            )
+        ),
         WhatsNewItem(
             icon: "bolt.shield",
             title: String(localized: "Offline Qwen3-0.6B Ghost Text (MLX XPC)"),
@@ -42,22 +58,6 @@ struct WhatsNewSheetView: View {
             subtitle: String(
                 localized:
                     "Search across your entire library or current group with instant previews, Return to open, and ⌘Return to reveal."
-            )
-        ),
-        WhatsNewItem(
-            icon: "sparkles",
-            title: String(localized: "Inline AI & Diff Review (⌘K)"),
-            subtitle: String(
-                localized:
-                    "Invoke AI directly at cursor with floating command bar and selection capsule. Review line-by-line diffs with deduplicated safety snapshots."
-            )
-        ),
-        WhatsNewItem(
-            icon: "link",
-            title: String(localized: "Local RAG & [[WikiLinks]]"),
-            subtitle: String(
-                localized:
-                    "Offline paragraph-level semantic search powered by Apple NaturalLanguage, plus bidirectional WikiLinks and backlinks inspector."
             )
         ),
     ]

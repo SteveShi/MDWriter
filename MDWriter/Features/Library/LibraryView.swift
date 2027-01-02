@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 
 struct LibraryView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.openSettings) private var openSettings
     @Query(sort: \Folder.name) private var folders: [Folder]
     @Query(filter: #Predicate<Note> { !$0.isTrashed }) private var nonTrashedNotes: [Note]
 
@@ -31,6 +32,8 @@ struct LibraryView: View {
     // 笔记列表现在由 NoteListView 管理，它使用带谓词的 @Query 按需加载。
 
     @ObservedObject private var externalFolderManager = ExternalFolderManager.shared
+    @ObservedObject private var syncCoordinator = SyncCoordinator.shared
+    @State private var activeBackupSheet: BackupSheetAction?
     @State private var selectedFolder: Folder?
     @State private var selectedNote: Note?
     @State private var selectionMode: SelectionMode = .all
@@ -108,6 +111,12 @@ struct LibraryView: View {
                             newName: $newName,
                             onMoveNote: { urls, targetFolder in
                                 handleNoteDrop(urls: urls, to: targetFolder)
+                            },
+                            onExportBook: { targetFolder in
+                                exportFolderAsBook(targetFolder)
+                            },
+                            onExportMarkdownFolder: { targetFolder in
+                                exportFolderAsMarkdownTree(targetFolder)
                             })
                     }
                 }
@@ -170,6 +179,9 @@ struct LibraryView: View {
                 }
             }
             .listStyle(.sidebar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                syncStatusCapsule
+            }
             .navigationTitle(LocalizedStringKey("Library"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -206,7 +218,13 @@ struct LibraryView: View {
                     onDeletePermanently: deleteNotePermanently,
                     onRename: startRenamingNote,
                     onMoveToTrash: moveNoteToTrash,
-                    onEmptyTrash: emptyTrash
+                    onEmptyTrash: emptyTrash,
+                    onExportPreview: { note in selectThenPost(note, .exportPreview) },
+                    onExportMarkdown: { note in selectThenPost(note, .exportMarkdown) },
+                    onExportMarkdownWithImages: { note in selectThenPost(note, .exportMarkdownWithImages) },
+                    onExportRTF: { note in selectThenPost(note, .exportRTF) },
+                    onSaveVersion: { note in saveVersion(for: note) },
+                    onBrowseVersions: { note in browseVersions(for: note) }
                 )
                 .navigationTitle(navigationTitle)
                 .toolbar {
@@ -309,34 +327,22 @@ struct LibraryView: View {
                 secondaryButton: .cancel()
             )
         }
-        .onReceive(NotificationCenter.default.publisher(for: .createSnapshot)) { _ in
-            if let note = selectedNote {
-                let snapshot = Snapshot(content: note.content, note: note)
-                modelContext.insert(snapshot)
-                try? modelContext.save()
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .showSnapshotBrowser)) { _ in
-            print("DEBUG: Received showSnapshotBrowser notification")
-            if let note = selectedNote {
-                print("DEBUG: Selected note found: \(note.id)")
-                showSnapshotBrowser = true
-            } else {
-                print("DEBUG: No note selected")
-            }
-        }
-        .sheet(isPresented: $showSnapshotBrowser) {
-            if let note = selectedNote {
-                SnapshotBrowserView(note: note, isPresented: $showSnapshotBrowser)
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .importNote)) { _ in importNotes() }
-        .onReceive(NotificationCenter.default.publisher(for: .backupLibrary)) { _ in
-            saveBackup()
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .restoreLibrary)) { _ in
-            importBackup()
-        }
+        .modifier(
+            LibraryDataCommandModifier(
+                selectedNote: selectedNote,
+                showSnapshotBrowser: $showSnapshotBrowser,
+                activeBackupSheet: $activeBackupSheet,
+                onSaveVersion: {
+                    if let note = selectedNote {
+                        saveVersion(for: note)
+                    }
+                },
+                onImportNotes: importNotes,
+                onExportGroupAsBook: exportCompiledBookForCurrentSelection,
+                onExportLibraryAsMarkdown: exportLibraryMarkdownTree,
+                onSyncNow: handleSyncNow
+            )
+        )
         .onReceive(NotificationCenter.default.publisher(for: .showQuickOpen)) { _ in
             withAnimation(.easeOut(duration: 0.16)) {
                 isSearching.toggle()
@@ -588,87 +594,269 @@ struct LibraryView: View {
         }
     }
 
-    private func saveBackup() {
-        guard let data = try? BackupManager.shared.createBackupData(context: modelContext) else {
+    // MARK: - Sidebar Sync Status Capsule
+
+    private var syncStatusCapsule: some View {
+        VStack(spacing: 0) {
+            Divider()
+            Button {
+                handleSyncNow()
+            } label: {
+                HStack(spacing: 8) {
+                    if syncCoordinator.state.isSyncing {
+                        ProgressView()
+                            .controlSize(.small)
+                            .scaleEffect(0.75)
+                            .frame(width: 14, height: 14)
+                    } else {
+                        Image(systemName: syncCapsuleIcon)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(syncCapsuleTint)
+                            .frame(width: 14, height: 14)
+                    }
+
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(syncCapsuleTitle)
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text(syncCapsuleSubtitle)
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
+
+                    Spacer(minLength: 4)
+
+                    if case .error = syncCoordinator.state {
+                        Circle()
+                            .fill(Color.red)
+                            .frame(width: 6, height: 6)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .contextMenu {
+                Button {
+                    handleSyncNow()
+                } label: {
+                    Label(LocalizedStringKey("Sync Now"), systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(!syncCoordinator.isSyncEnabled || syncCoordinator.state.isSyncing)
+
+                Button {
+                    openSyncSettings()
+                } label: {
+                    Label(LocalizedStringKey("Sync Settings..."), systemImage: "gearshape")
+                }
+
+                Divider()
+
+                Button {
+                    activeBackupSheet = .create
+                } label: {
+                    Label(LocalizedStringKey("Create Backup (.mdwbk)..."), systemImage: "arrow.down.doc")
+                }
+            }
+            .help(syncCoordinator.state.localizedDescription)
+        }
+        .background(.bar)
+    }
+
+    private var syncCapsuleIcon: String {
+        if !syncCoordinator.isSyncEnabled {
+            return "arrow.triangle.2.circlepath.circle"
+        }
+        if case .error = syncCoordinator.state {
+            return "exclamationmark.triangle.fill"
+        }
+        return syncCoordinator.selectedProvider.systemImage
+    }
+
+    private var syncCapsuleTint: Color {
+        if !syncCoordinator.isSyncEnabled {
+            return .secondary
+        }
+        switch syncCoordinator.state {
+        case .error:
+            return .red
+        case .success:
+            return .green
+        case .syncing:
+            return .accentColor
+        case .idle, .disabled:
+            return .secondary
+        }
+    }
+
+    private var syncCapsuleTitle: String {
+        if !syncCoordinator.isSyncEnabled {
+            return String(localized: "Set Up Sync...")
+        }
+        return syncCoordinator.selectedProvider.displayName
+    }
+
+    private var syncCapsuleSubtitle: String {
+        if !syncCoordinator.isSyncEnabled {
+            return String(localized: "5 sync providers available")
+        }
+        return syncCoordinator.state.localizedDescription
+    }
+
+    private func handleSyncNow() {
+        if syncCoordinator.isSyncEnabled {
+            syncCoordinator.performSync(trigger: .manual)
+        } else {
+            openSyncSettings()
+        }
+    }
+
+    private func openSyncSettings() {
+        SettingsNavigationState.shared.pendingTab = 5
+        openSettings()
+        NotificationCenter.default.post(name: .openDataSyncSettings, object: nil)
+    }
+
+    // MARK: - Note & Group Export / Version Helpers
+
+    private func selectThenPost(_ note: Note, _ notification: Notification.Name) {
+        selectedNote = note
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: notification, object: nil)
+        }
+    }
+
+    private func saveVersion(for note: Note) {
+        let snapshot = Snapshot(content: note.content, note: note)
+        modelContext.insert(snapshot)
+        try? modelContext.save()
+    }
+
+    private func browseVersions(for note: Note) {
+        selectedNote = note
+        showSnapshotBrowser = true
+    }
+
+    private func collectNotesRecursively(in folder: Folder) -> [Note] {
+        var collected = folder.notes.filter { !$0.isTrashed }
+        for sub in folder.subfolders.sorted(by: { $0.name < $1.name }) {
+            collected.append(contentsOf: collectNotesRecursively(in: sub))
+        }
+        return collected
+    }
+
+    private func exportCompiledBookForCurrentSelection() {
+        switch selectionMode {
+        case .folder(let folder):
+            exportFolderAsBook(folder)
+        case .inbox:
+            let inboxNotes = nonTrashedNotes.filter { $0.folder == nil && $0.externalFilePath == nil }
+            exportNotesAsBook(inboxNotes, defaultTitle: String(localized: "Inbox"))
+        case .tag(let tag):
+            let tagNotes = nonTrashedNotes.filter { $0.tags.contains(tag) }
+            exportNotesAsBook(tagNotes, defaultTitle: tag)
+        case .all, .trash, .externalFolder:
+            let internalNotes = nonTrashedNotes.filter { $0.externalFilePath == nil }
+            exportNotesAsBook(internalNotes, defaultTitle: "MDWriter_Library")
+        }
+    }
+
+    private func exportFolderAsBook(_ folder: Folder) {
+        let notes = collectNotesRecursively(in: folder)
+        exportNotesAsBook(notes, defaultTitle: folder.name)
+    }
+
+    private func exportNotesAsBook(_ notes: [Note], defaultTitle: String) {
+        guard !notes.isEmpty else {
+            showInfoAlert(
+                title: String(localized: "Nothing to Export"),
+                message: String(localized: "There are no local notes available to compile."),
+                style: .informational
+            )
             return
         }
-        let savePanel = NSSavePanel()
-        savePanel.allowedContentTypes = [UTType(filenameExtension: "mdwbk")!]
-        savePanel.nameFieldStringValue =
-            "MDWriter_Backup_\(Date().formatted(date: .numeric, time: .omitted))"
-        savePanel.begin { response in
-            if response == .OK, let url = savePanel.url {
-                try? data.write(to: url)
+
+        let compiled = ExportService.shared.assembleBookMarkdown(notes: notes, bookTitle: defaultTitle)
+        let panel = NSSavePanel()
+        panel.title = String(localized: "Export Library as Compiled Book")
+        panel.allowedContentTypes = [.markdownDocument, .plainText]
+        panel.nameFieldStringValue = "\(ExportService.shared.sanitizeFilename(defaultTitle, fallback: "Book")).md"
+
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                try compiled.write(to: url, atomically: true, encoding: .utf8)
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            } catch {
+                showInfoAlert(
+                    title: String(localized: "Export Failed"),
+                    message: error.localizedDescription,
+                    style: .warning
+                )
             }
         }
     }
 
-    private func importBackup() {
-        let openPanel = NSOpenPanel()
-        openPanel.allowedContentTypes = [UTType(filenameExtension: "mdwbk")!]
-        openPanel.begin { response in
-            if response == .OK, let url = openPanel.url, let data = try? Data(contentsOf: url) {
+    private func exportFolderAsMarkdownTree(_ folder: Folder) {
+        let panel = NSOpenPanel()
+        panel.title = String(localized: "Choose Export Destination Folder")
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
 
-                // 第一次确认
-                let alert = NSAlert()
-                alert.messageText = String(localized: "Restore Library")
-                alert.informativeText =
-                    String(
-                        localized:
-                            "This will replace your current library with the backup. This action cannot be undone."
-                    )
-                alert.addButton(withTitle: String(localized: "Restore"))
-                alert.addButton(withTitle: String(localized: "Cancel"))
-                alert.alertStyle = .warning
-
-                if alert.runModal() == .alertFirstButtonReturn {
-                    // 第二次确认（严重操作）
-                    let confirmAlert = NSAlert()
-                    confirmAlert.messageText = String(localized: "Final Confirmation")
-                    confirmAlert.informativeText =
-                        String(
-                            localized:
-                                "All current notes and folders will be permanently deleted. Are you absolutely sure?"
-                        )
-                    confirmAlert.addButton(withTitle: String(localized: "Yes, Replace All Data"))
-                    confirmAlert.addButton(withTitle: String(localized: "Cancel"))
-                    confirmAlert.alertStyle = .critical
-
-                    if confirmAlert.runModal() == .alertFirstButtonReturn {
-                        // 在删除前自动创建安全备份
-                        let safetyBackupData = try? BackupManager.shared.createBackupData(
-                            context: modelContext)
-                        if let safetyBackupData = safetyBackupData {
-                            let timestamp = ISO8601DateFormatter().string(from: Date())
-                            let safetyBackupURL = FileManager.default.temporaryDirectory
-                                .appendingPathComponent("MDWriter_SafetyBackup_\(timestamp).mdwbk")
-                            try? safetyBackupData.write(to: safetyBackupURL)
-                            print("[Safety] Created backup at: \(safetyBackupURL.path)")
-                        }
-
-                        // 执行恢复
-                        do {
-                            try BackupManager.shared.restoreBackup(
-                                from: data, context: modelContext, replaceLibrary: true)
-
-                            // 成功提示
-                            let successAlert = NSAlert()
-                            successAlert.messageText = String(localized: "Restore Complete")
-                            successAlert.informativeText = String(localized: "Library has been restored successfully.")
-                            successAlert.alertStyle = .informational
-                            successAlert.runModal()
-                        } catch {
-                            // 错误提示
-                            let errorAlert = NSAlert()
-                            errorAlert.messageText = String(localized: "Restore Failed")
-                            errorAlert.informativeText = error.localizedDescription
-                            errorAlert.alertStyle = .critical
-                            errorAlert.runModal()
-                        }
-                    }
-                }
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let count = try ExportService.shared.exportFolderAsMarkdownTree(folder: folder, to: url)
+                let msg = String(localized: "Exported \(count) notes as a Markdown folder tree.")
+                showInfoAlert(title: String(localized: "Export Complete"), message: msg, style: .informational)
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            } catch {
+                showInfoAlert(
+                    title: String(localized: "Export Failed"),
+                    message: error.localizedDescription,
+                    style: .warning
+                )
             }
         }
+    }
+
+    private func exportLibraryMarkdownTree() {
+        let panel = NSOpenPanel()
+        panel.title = String(localized: "Choose Export Destination Folder")
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let count = try ExportService.shared.exportLibraryAsMarkdownTree(context: modelContext, to: url)
+                let msg = String(localized: "Exported \(count) notes as a Markdown folder tree.")
+                showInfoAlert(title: String(localized: "Export Complete"), message: msg, style: .informational)
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            } catch {
+                showInfoAlert(
+                    title: String(localized: "Export Failed"),
+                    message: error.localizedDescription,
+                    style: .warning
+                )
+            }
+        }
+    }
+
+    private func showInfoAlert(title: String, message: String, style: NSAlert.Style) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = message
+        alert.alertStyle = style
+        alert.runModal()
     }
 }
 
@@ -679,6 +867,8 @@ struct FolderRow: View {
     @Binding var isRenaming: Bool
     @Binding var newName: String
     var onMoveNote: ([URL], Folder) -> Void
+    var onExportBook: (Folder) -> Void = { _ in }
+    var onExportMarkdownFolder: (Folder) -> Void = { _ in }
     @Environment(\.modelContext) private var modelContext
 
     var body: some View {
@@ -697,17 +887,33 @@ struct FolderRow: View {
                 } label: {
                     Label(LocalizedStringKey("Rename"), systemImage: "pencil")
                 }
-                Button(role: .destructive) {
-                    modelContext.delete(folder)
-                } label: {
-                    Label(LocalizedStringKey("Delete"), systemImage: "trash")
-                }
                 Button {
                     let sub = Folder(name: String(localized: "New Group"))
                     sub.parent = folder
                     modelContext.insert(sub)
                 } label: {
                     Label(LocalizedStringKey("New Group"), systemImage: "folder.badge.plus")
+                }
+                Divider()
+                Menu {
+                    Button {
+                        onExportBook(folder)
+                    } label: {
+                        Label(LocalizedStringKey("Compiled Book (.md)..."), systemImage: "book.closed")
+                    }
+                    Button {
+                        onExportMarkdownFolder(folder)
+                    } label: {
+                        Label(LocalizedStringKey("Markdown Folder..."), systemImage: "folder")
+                    }
+                } label: {
+                    Label(LocalizedStringKey("Export Group"), systemImage: "square.and.arrow.up")
+                }
+                Divider()
+                Button(role: .destructive) {
+                    modelContext.delete(folder)
+                } label: {
+                    Label(LocalizedStringKey("Delete"), systemImage: "trash")
                 }
             }
             .tag(LibraryView.SelectionMode.folder(folder))
@@ -716,7 +922,8 @@ struct FolderRow: View {
             ForEach(folder.subfolders.sorted(by: { $0.name < $1.name })) { sub in
                 FolderRow(
                     folder: sub, selection: $selection, renamingFolder: $renamingFolder,
-                    isRenaming: $isRenaming, newName: $newName, onMoveNote: onMoveNote
+                    isRenaming: $isRenaming, newName: $newName, onMoveNote: onMoveNote,
+                    onExportBook: onExportBook, onExportMarkdownFolder: onExportMarkdownFolder
                 )
                 .padding(.leading, 10)
             }
@@ -853,6 +1060,61 @@ struct EditorWrapper: View {
         ContentView(
             note: note, searchText: $searchText, isSearching: $isSearching,
             showOutline: $showOutline, textZoom: $textZoom)
+    }
+}
+
+private struct LibraryDataCommandModifier: ViewModifier {
+    let selectedNote: Note?
+    @Binding var showSnapshotBrowser: Bool
+    @Binding var activeBackupSheet: BackupSheetAction?
+    let onSaveVersion: () -> Void
+    let onImportNotes: () -> Void
+    let onExportGroupAsBook: () -> Void
+    let onExportLibraryAsMarkdown: () -> Void
+    let onSyncNow: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .createSnapshot)) { _ in
+                onSaveVersion()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .showSnapshotBrowser)) { _ in
+                if selectedNote != nil {
+                    showSnapshotBrowser = true
+                }
+            }
+            .sheet(isPresented: $showSnapshotBrowser) {
+                if let note = selectedNote {
+                    SnapshotBrowserView(note: note, isPresented: $showSnapshotBrowser)
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .importNote)) { _ in
+                onImportNotes()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .backupLibrary)) { _ in
+                activeBackupSheet = .create
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .restoreLibrary)) { _ in
+                activeBackupSheet = .restore
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .exportGroupAsBook)) { _ in
+                onExportGroupAsBook()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .exportLibraryAsMarkdown)) { _ in
+                onExportLibraryAsMarkdown()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .syncNow)) { _ in
+                onSyncNow()
+            }
+            .sheet(item: $activeBackupSheet) { action in
+                BackupCoordinatorSheet(
+                    action: action,
+                    isPresented: Binding(
+                        get: { activeBackupSheet != nil },
+                        set: { if !$0 { activeBackupSheet = nil } }
+                    )
+                )
+            }
     }
 }
 

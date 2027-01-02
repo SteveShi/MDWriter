@@ -24,6 +24,12 @@ struct NoteListView: View {
     var onRename: (Note) -> Void
     var onMoveToTrash: (Note) -> Void
     var onEmptyTrash: () -> Void
+    var onExportPreview: (Note) -> Void = { _ in }
+    var onExportMarkdown: (Note) -> Void = { _ in }
+    var onExportMarkdownWithImages: (Note) -> Void = { _ in }
+    var onExportRTF: (Note) -> Void = { _ in }
+    var onSaveVersion: (Note) -> Void = { _ in }
+    var onBrowseVersions: (Note) -> Void = { _ in }
 
     init(
         selectionMode: LibraryView.SelectionMode,
@@ -33,7 +39,13 @@ struct NoteListView: View {
         onDeletePermanently: @escaping (Note) -> Void,
         onRename: @escaping (Note) -> Void,
         onMoveToTrash: @escaping (Note) -> Void,
-        onEmptyTrash: @escaping () -> Void
+        onEmptyTrash: @escaping () -> Void,
+        onExportPreview: @escaping (Note) -> Void = { _ in },
+        onExportMarkdown: @escaping (Note) -> Void = { _ in },
+        onExportMarkdownWithImages: @escaping (Note) -> Void = { _ in },
+        onExportRTF: @escaping (Note) -> Void = { _ in },
+        onSaveVersion: @escaping (Note) -> Void = { _ in },
+        onBrowseVersions: @escaping (Note) -> Void = { _ in }
     ) {
         self.selectionMode = selectionMode
         self.searchText = searchText
@@ -43,6 +55,12 @@ struct NoteListView: View {
         self.onRename = onRename
         self.onMoveToTrash = onMoveToTrash
         self.onEmptyTrash = onEmptyTrash
+        self.onExportPreview = onExportPreview
+        self.onExportMarkdown = onExportMarkdown
+        self.onExportMarkdownWithImages = onExportMarkdownWithImages
+        self.onExportRTF = onExportRTF
+        self.onSaveVersion = onSaveVersion
+        self.onBrowseVersions = onBrowseVersions
 
         // 捕获搜索文本到本地变量以供 Predicate 使用
         let queryText = searchText
@@ -182,6 +200,47 @@ struct NoteListView: View {
                                     note.isPinned ? LocalizedStringKey("Unpin") : LocalizedStringKey("Pin to Top"),
                                     systemImage: note.isPinned ? "pin.slash" : "pin"
                                 )
+                            }
+                            Divider()
+                            Menu(LocalizedStringKey("Export")) {
+                                Button {
+                                    onExportPreview(note)
+                                } label: {
+                                    Label(
+                                        LocalizedStringKey("Export Preview (PDF / HTML / Image)..."),
+                                        systemImage: "doc.viewfinder")
+                                }
+                                Button {
+                                    onExportMarkdown(note)
+                                } label: {
+                                    Label(LocalizedStringKey("Markdown"), systemImage: "text.alignleft")
+                                }
+                                Button {
+                                    onExportMarkdownWithImages(note)
+                                } label: {
+                                    Label(
+                                        LocalizedStringKey("Markdown with Images..."),
+                                        systemImage: "photo.on.rectangle.angled")
+                                }
+                                Button {
+                                    onExportRTF(note)
+                                } label: {
+                                    Label(LocalizedStringKey("Rich Text (Word)"), systemImage: "doc.richtext")
+                                }
+                            }
+                            Menu(LocalizedStringKey("Versions")) {
+                                Button {
+                                    onSaveVersion(note)
+                                } label: {
+                                    Label(LocalizedStringKey("Save Version"), systemImage: "clock.badge.checkmark")
+                                }
+                                Button {
+                                    onBrowseVersions(note)
+                                } label: {
+                                    Label(
+                                        LocalizedStringKey("Browse Versions..."),
+                                        systemImage: "clock.arrow.circlepath")
+                                }
                             }
                             Divider()
                             Button {

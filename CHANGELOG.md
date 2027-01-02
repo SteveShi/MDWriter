@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [4.6.0] - 2027-01-02
+
+### Added
+- **Multi-Provider Bidirectional Cloud Sync**: Replaced the single-purpose Dropbox service with a unified `SyncCoordinator` and 5 native, zero-SDK sync providers: **Cloud Folder** (auto-detecting iCloud Drive, Dropbox, OneDrive, and Google Drive with atomic coordinated writes), **WebDAV** (Nextcloud, Jianguoyun, NAS, Alist), **S3-Compatible Storage** (Cloudflare R2, AWS S3, Backblaze B2, MinIO, Aliyun OSS via pure CryptoKit AWS SigV4), **Git Repository** (readable Markdown directory tree with `--no-gpg-sign` automated commits, remote pull/push, and external `.md` edit/file discovery), and **Dropbox API** (upgraded to full bidirectional sync).
+- **Backup v4 & Three-Way Conflict-Safe Merge**: Upgraded `.mdwbk` backup format to v4 with stable `syncID`, tags, pinned state, memos, folder creation dates, optional embedded local images, and full backward compatibility with legacy v3 and encrypted `.mdwbk` archives. Conflicting edits are preserved automatically as note version snapshots, and full-library replace creates an automatic safety snapshot in `Application Support/MDWriter/SafetyBackups/`.
+- **Unified Data, Export, Backup & Sync Entry Points**: Reorganized the `File` menu (`Versions`, `Import Files... ⌥⇧⌘I`, `Export`, `Library Backup`, `Sync Now ⇧⌘S`, `Print... ⌘P`), wired native printing and bulk exports (single note with images, group compiled book, group/library Markdown directory tree), added note/group context-menu export & version entries, added a sidebar Sync Status Capsule with one-click jump to **Data & Sync** settings, and unified Menu Bar and Settings backup/restore into a single `BackupCoordinatorSheet`.
+
+### Improved & Fixed
+- **Keychain Credential Storage & Simplified Plaintext-First Sync**: Removed the global master password / E2EE sync complexity while retaining read-only decryption for legacy encrypted `.mdwbk` backups; migrated Dropbox tokens and stored all WebDAV/S3/Git/Dropbox credentials securely in the macOS Keychain.
+- **Fixed Sync Timer, Orphan Cleanup & Shortcuts**: Injected `ModelContainer` into `SyncCoordinator` at launch (fixing the legacy no-op auto-sync timer), resolved the `⇧⌘I` shortcut collision between Import and Insert Image, fixed `ChatMessage` orphan cleanup during replace-restore, fixed local image `baseURL` resolution in PDF/Image/Print exports, and polished Data & Sync settings layout and button alignment.
+
+---
+
+### Chinese
+### 新增
+- **多源双向云端同步引擎**：以统一的 `SyncCoordinator` 取代旧版单点 Dropbox 服务，内置 5 种原生零外部 SDK 同步源：**云盘同步目录**（自动识别本机 iCloud Drive、Dropbox、OneDrive、Google Drive 并采用原子协调写入）、**WebDAV**（适配坚果云、群晖 NAS、Nextcloud、Alist）、**S3 兼容对象存储**（纯 CryptoKit 实现标准 AWS SigV4，支持 Cloudflare R2、AWS S3、Backblaze B2、MinIO、阿里云 OSS）、**Git 仓库**（可读 Markdown 目录树双向推拉、自动跳过 GPG 弹窗并支持外部新建/编辑 `.md` 回流）以及修复升级为完整双向同步的 **Dropbox API**。
+- **v4 备份格式与三方合并冲突保护**：升级 `.mdwbk` 至 v4，完整保留 `syncID`、标签、置顶状态、备忘、分组创建时间与可选内嵌图片，并 100% 向下兼容旧版 v3 及历史加密 `.mdwbk` 解密恢复；合并冲突自动保留为笔记历史快照，覆盖恢复前自动在 `Application Support/MDWriter/SafetyBackups/` 生成安全快照。
+- **统一梳理数据、导出、备份与同步入口**：重组 `文件` 菜单（`版本`、`导入文件… ⌥⇧⌘I`、`导出`、`文库备份`、`立即同步 ⇧⌘S`、`打印… ⌘P`），接通原生打印与批量导出（单篇含图、分组/全库合集、标准 Markdown 目录树），补齐笔记/分组右键导出与版本入口，在侧边栏底部新增同步状态胶囊直达「数据与同步」设置页，并统一菜单栏与设置页共用 `BackupCoordinatorSheet`。
+
+### 优化与修复
+- **钥匙串凭据托管与纯文本优先体验**：移除全局主密码与加密同步复杂度，保留旧版加密 `.mdwbk` 只读解密兼容；所有 WebDAV/S3/Git/Dropbox 凭据统一安全存入 macOS 钥匙串并自动迁移清理旧明文 Token。
+- **根因修复与界面打磨**：注入 `ModelContainer` 修复定时自动同步空转 Bug，解除 `⇧⌘I` 快捷键冲突，修复覆盖恢复遗漏清理 `ChatMessage` 与 PDF/长图/打印本地图片 `baseURL` 缺失问题，并优化「数据与同步」设置页按钮居中对齐与云盘显示隐私脱敏。
+
 ## [4.5.3] - 2027-01-02
 
 ### Improved & Fixed

@@ -193,4 +193,56 @@ public struct CryptoManager: Sendable {
         ]
         SecItemDelete(query as CFDictionary)
     }
+
+    // MARK: - Generic Credentials Keychain (API Tokens / Passwords)
+
+    /// 独立于旧主密码条目的通用凭证服务，避免与历史 masterKey 条目互相覆盖。
+    private static let credentialsService = "com.steveshi.MDWriter.credentials"
+
+    /// 写入（或覆盖）一条凭证到 Keychain。
+    public func saveSecret(_ value: String, account: String) -> Bool {
+        guard let data = value.data(using: .utf8) else { return false }
+
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: CryptoManager.credentialsService,
+            kSecAttrAccount as String: account
+        ]
+
+        SecItemDelete(query as CFDictionary)
+
+        var attributes = query
+        attributes[kSecValueData as String] = data
+
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        return status == errSecSuccess
+    }
+
+    /// 读取一条凭证；不存在时返回 nil。
+    public func getSecret(account: String) -> String? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: CryptoManager.credentialsService,
+            kSecAttrAccount as String: account,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+
+        var item: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        guard status == errSecSuccess, let data = item as? Data else {
+            return nil
+        }
+        return String(data: data, encoding: .utf8)
+    }
+
+    /// 删除一条凭证（不存在时静默忽略）。
+    public func deleteSecret(account: String) {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: CryptoManager.credentialsService,
+            kSecAttrAccount as String: account
+        ]
+        SecItemDelete(query as CFDictionary)
+    }
 }

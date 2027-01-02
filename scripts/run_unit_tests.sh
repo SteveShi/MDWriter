@@ -28,6 +28,14 @@ swiftc \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/BuiltInInferenceClient.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/LLM/LocalModelManager.swift" \
   "$REPO_ROOT/MDWriter/Core/Services/ImageManager.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/CryptoManager.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/SyncModels.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/CloudFolderSyncProvider.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/WebDAVSyncProvider.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/S3SyncProvider.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/DropboxAPISyncProvider.swift" \
+  "$REPO_ROOT/MDWriter/Features/Backup/BackupModels.swift" \
+  "$REPO_ROOT/MDWriter/Core/Services/Sync/GitSyncProvider.swift" \
   "$REPO_ROOT/MDWriter/Features/Library/NoteSummaryFormatter.swift" \
   "$REPO_ROOT/Tests/MDWriterInvariantTests.swift" \
   -o "$OUT_BIN"

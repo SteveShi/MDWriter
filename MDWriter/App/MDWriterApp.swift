@@ -67,6 +67,8 @@ struct MDWriterApp: App {
                 .onAppear {
                     currentTheme.applyToApplication()
                     QuickEntryManager.shared.setupStatusItem(modelContainer: container)
+                    SyncCoordinator.shared.configure(modelContainer: container)
+                    SyncCoordinator.shared.syncOnLaunchIfNeeded()
                 }
                 .onChange(of: currentTheme) { _, newTheme in
                     newTheme.applyToApplication()
@@ -81,6 +83,7 @@ struct MDWriterApp: App {
                         for: NSApplication.willTerminateNotification)
                 ) { _ in
                     saveMainContext()
+                    SyncCoordinator.shared.syncOnQuitIfNeeded()
                 }
         }
         .modelContainer(container)
@@ -110,6 +113,7 @@ struct MDWriterApp: App {
         #if os(macOS)
             Settings {
                 SettingsView()
+                    .modelContainer(container)
                     .onAppear {
                         currentTheme.applyToApplication()
                     }

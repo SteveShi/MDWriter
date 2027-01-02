@@ -157,6 +157,40 @@
         }
       }
     },
+    "/MDWriter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/MDWriter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/MDWriter"
+          }
+        }
+      }
+    },
+    "5 sync providers available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 sync providers available"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 5 种云端同步方式"
+          }
+        }
+      }
+    },
     "A complete overhaul of the editor core for massive stability and performance gains.": {
       "extractionState": "manual",
       "localizations": {
@@ -459,6 +493,40 @@
         }
       }
     },
+    "Access Key ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access Key ID"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access Key ID"
+          }
+        }
+      }
+    },
+    "Access Token": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access Token"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访问令牌 (Access Token)"
+          }
+        }
+      }
+    },
     "Active Model": {
       "extractionState": "manual",
       "localizations": {
@@ -466,6 +534,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "当前模型"
+          }
+        }
+      }
+    },
+    "Active Sync Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Sync Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前同步目录"
           }
         }
       }
@@ -644,6 +729,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有文稿"
+          }
+        }
+      }
+    },
+    "All current notes and folders will be erased and replaced by this backup. A safety snapshot is written to Application Support/MDWriter/SafetyBackups before the restore begins.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All current notes and folders will be erased and replaced by this backup. A safety snapshot is written to Application Support/MDWriter/SafetyBackups before the restore begins."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前所有笔记与分组将被清空并替换为该备份。恢复前会自动在 Application Support/MDWriter/SafetyBackups 生成安全备份。"
           }
         }
       }
@@ -1131,6 +1233,23 @@
         }
       }
     },
+    "Backup File": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份文件"
+          }
+        }
+      }
+    },
     "Backup Library...": {
       "extractionState": "manual",
       "localizations": {
@@ -1138,6 +1257,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "备份文稿库..."
+          }
+        }
+      }
+    },
+    "Backup Saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Saved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份已保存"
+          }
+        }
+      }
+    },
+    "Backup Summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Summary"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份摘要"
+          }
+        }
+      }
+    },
+    "Backups are written as plaintext .mdwbk version 4 files. Store them in a safe location.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups are written as plaintext .mdwbk version 4 files. Store them in a safe location."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份以标准明文 .mdwbk（v4）格式保存，请妥善保管。"
+          }
+        }
+      }
+    },
+    "Bidirectional sync across Cloud Folders (iCloud Drive, Dropbox, OneDrive, Google Drive), WebDAV, S3-compatible storage, Git repositories, and Dropbox API.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidirectional sync across Cloud Folders (iCloud Drive, Dropbox, OneDrive, Google Drive), WebDAV, S3-compatible storage, Git repositories, and Dropbox API."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持云盘目录（iCloud Drive、Dropbox、OneDrive、Google Drive）、WebDAV、S3 兼容存储、Git 仓库与 Dropbox API 五种双向同步方式。"
           }
         }
       }
@@ -1231,6 +1418,23 @@
         }
       }
     },
+    "Branch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分支"
+          }
+        }
+      }
+    },
     "Brave Search": {
       "extractionState": "manual",
       "localizations": {
@@ -1271,6 +1475,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "浏览..."
+          }
+        }
+      }
+    },
+    "Bucket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储桶 (Bucket)"
+          }
+        }
+      }
+    },
+    "Bucket name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储桶名称"
           }
         }
       }
@@ -1342,6 +1580,23 @@
         }
       }
     },
+    "Bulk Export": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulk Export"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "批量导出"
+          }
+        }
+      }
+    },
     "Bullet List": {
       "extractionState": "manual",
       "localizations": {
@@ -1405,6 +1660,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Cannot access sync folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot access sync folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问同步目录"
           }
         }
       }
@@ -1560,6 +1832,108 @@
         }
       }
     },
+    "Checking remote...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking remote..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查远端..."
+          }
+        }
+      }
+    },
+    "Choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        }
+      }
+    },
+    "Choose Another File...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Another File..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他文件..."
+          }
+        }
+      }
+    },
+    "Choose Backup File": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Backup File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择备份文件"
+          }
+        }
+      }
+    },
+    "Choose Backup File (.mdwbk)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Backup File (.mdwbk)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择备份文件 (.mdwbk)..."
+          }
+        }
+      }
+    },
+    "Choose Export Destination Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Export Destination Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择导出目标文件夹"
+          }
+        }
+      }
+    },
     "Choose Folder...": {
       "extractionState": "manual",
       "localizations": {
@@ -1700,6 +2074,91 @@
         }
       }
     },
+    "Cloud Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云盘同步目录"
+          }
+        }
+      }
+    },
+    "Cloud Folder, WebDAV, S3, Git, Dropbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud Folder, WebDAV, S3, Git, Dropbox"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云盘目录、WebDAV、S3、Git、Dropbox"
+          }
+        }
+      }
+    },
+    "Cloud Sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud Sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端同步"
+          }
+        }
+      }
+    },
+    "Cloud folder is ready for synchronization.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud folder is ready for synchronization."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云盘同步目录已就绪。"
+          }
+        }
+      }
+    },
+    "Cloudflare R2, AWS S3, Backblaze B2, MinIO, or Aliyun OSS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare R2, AWS S3, Backblaze B2, MinIO, or Aliyun OSS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 Cloudflare R2、AWS S3、Backblaze B2、MinIO 或阿里云 OSS"
+          }
+        }
+      }
+    },
     "Code": {
       "extractionState": "manual",
       "localizations": {
@@ -1744,6 +2203,23 @@
         }
       }
     },
+    "Compiled %lld notes into %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiled %lld notes into %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %lld 篇笔记合集导出至 %@。"
+          }
+        }
+      }
+    },
     "Compiled Book": {
       "extractionState": "manual",
       "localizations": {
@@ -1757,6 +2233,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "合订本文稿"
+          }
+        }
+      }
+    },
+    "Compiled Book (.md)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiled Book (.md)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合集文档 (.md)..."
           }
         }
       }
@@ -1806,6 +2299,40 @@
         }
       }
     },
+    "Conflict-safe library backups with embedded images, automatic safety snapshots, native printing (⌘P), and full-library Markdown folder or book exports.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflict-safe library backups with embedded images, automatic safety snapshots, native printing (⌘P), and full-library Markdown folder or book exports."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持含图便携备份、冲突自动保留历史快照、安全快照护航、原生打印 (⌘P) 以及全库 Markdown 目录树与合集导出。"
+          }
+        }
+      }
+    },
+    "Conflicts kept as snapshots": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflicts kept as snapshots"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冲突已保留为快照"
+          }
+        }
+      }
+    },
     "Connect to Ollama, LM Studio, oMLX, llama.cpp, MLX, and Jan with complete privacy and zero cloud uploads.": {
       "extractionState": "manual",
       "localizations": {
@@ -1824,6 +2351,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "已连接"
+          }
+        }
+      }
+    },
+    "Connected to Dropbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected to Dropbox"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接到 Dropbox"
+          }
+        }
+      }
+    },
+    "Connected to S3 bucket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected to S3 bucket"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接到 S3 存储桶"
+          }
+        }
+      }
+    },
+    "Connected to WebDAV server successfully.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected to WebDAV server successfully."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV 服务器连接成功。"
           }
         }
       }
@@ -2040,6 +2618,40 @@
         }
       }
     },
+    "Create Backup (.mdwbk)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Backup (.mdwbk)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建备份 (.mdwbk)..."
+          }
+        }
+      }
+    },
+    "Create Library Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Library Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建文库备份"
+          }
+        }
+      }
+    },
     "Create Note in MDWriter": {
       "extractionState": "manual",
       "localizations": {
@@ -2053,6 +2665,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 MDWriter 中新建笔记"
+          }
+        }
+      }
+    },
+    "Create a portable .mdwbk snapshot of your entire library (folders, notes, images) or restore from a previous backup. Safety backups are created automatically before every restore.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a portable .mdwbk snapshot of your entire library (folders, notes, images) or restore from a previous backup. Safety backups are created automatically before every restore."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建包含分组、笔记与图片的便携 .mdwbk 文库备份，或从历史备份恢复。覆盖恢复前会自动创建安全备份。"
+          }
+        }
+      }
+    },
+    "Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建时间"
+          }
+        }
+      }
+    },
+    "Current Library": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前文库"
           }
         }
       }
@@ -2180,6 +2843,40 @@
         }
       }
     },
+    "Data & Sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data & Sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据与同步"
+          }
+        }
+      }
+    },
+    "Decrypt & Inspect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrypt & Inspect"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解密并查看"
+          }
+        }
+      }
+    },
     "Decrypt & Restore": {
       "extractionState": "manual",
       "localizations": {
@@ -2193,6 +2890,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "解密并恢复"
+          }
+        }
+      }
+    },
+    "Decryption Password": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decryption Password"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解密密码"
           }
         }
       }
@@ -2316,6 +3030,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "分离选区"
+          }
+        }
+      }
+    },
+    "Detected Cloud Folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected Cloud Folders"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已检测到的云盘目录"
+          }
+        }
+      }
+    },
+    "Direct bidirectional sync via Dropbox REST API v2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct bidirectional sync via Dropbox REST API v2"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Dropbox REST API v2 进行双向同步"
           }
         }
       }
@@ -2511,6 +3259,40 @@
         }
       }
     },
+    "Dropbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox"
+          }
+        }
+      }
+    },
+    "Dropbox API": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox API"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox API"
+          }
+        }
+      }
+    },
     "Dropbox API Access Token:": {
       "extractionState": "manual",
       "localizations": {
@@ -2592,6 +3374,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dropbox REST API Token"
+          }
+        }
+      }
+    },
+    "Dropbox access token is missing. Please save it again in Sync settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox access token is missing. Please save it again in Sync settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 Dropbox 访问令牌，请在同步设置中重新填写。"
+          }
+        }
+      }
+    },
+    "Dropbox access token is required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropbox access token is required"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要填写 Dropbox 访问令牌"
           }
         }
       }
@@ -2855,6 +3671,23 @@
         }
       }
     },
+    "Enable Cloud Sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Cloud Sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用云端同步"
+          }
+        }
+      }
+    },
     "Enable Dropbox Sync": {
       "extractionState": "manual",
       "localizations": {
@@ -3024,6 +3857,23 @@
         }
       }
     },
+    "Endpoint URL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endpoint URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务端点 URL"
+          }
+        }
+      }
+    },
     "Engine Provider": {
       "extractionState": "manual",
       "localizations": {
@@ -3082,6 +3932,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入 LaTeX 数学表达式…"
+          }
+        }
+      }
+    },
+    "Enter the S3 bucket name first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the S3 bucket name first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写 S3 存储桶名称。"
+          }
+        }
+      }
+    },
+    "Enter the S3 endpoint URL first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the S3 endpoint URL first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写 S3 服务端点 URL。"
+          }
+        }
+      }
+    },
+    "Enter the WebDAV server URL first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the WebDAV server URL first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写 WebDAV 服务器地址。"
+          }
+        }
+      }
+    },
+    "Enter the WebDAV username first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the WebDAV username first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写 WebDAV 用户名。"
+          }
+        }
+      }
+    },
+    "Enter the remote Git repository URL first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the remote Git repository URL first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写远端 Git 仓库地址。"
           }
         }
       }
@@ -3150,6 +4085,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "每 15 分钟"
+          }
+        }
+      }
+    },
+    "Every 30 minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 30 minutes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 30 分钟"
           }
         }
       }
@@ -3243,6 +4195,23 @@
         }
       }
     },
+    "Exit code": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit code"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出码"
+          }
+        }
+      }
+    },
     "Expand": {
       "extractionState": "manual",
       "localizations": {
@@ -3299,6 +4268,40 @@
         }
       }
     },
+    "Export Complete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Complete"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出完成"
+          }
+        }
+      }
+    },
+    "Export Current Group as Book (.md)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Current Group as Book (.md)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出当前分组为合集 (.md)..."
+          }
+        }
+      }
+    },
     "Export Document": {
       "extractionState": "manual",
       "localizations": {
@@ -3327,6 +4330,40 @@
         }
       }
     },
+    "Export Failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出失败"
+          }
+        }
+      }
+    },
+    "Export Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Group"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出分组"
+          }
+        }
+      }
+    },
     "Export Library Backup": {
       "extractionState": "manual",
       "localizations": {
@@ -3340,6 +4377,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出文档库备份"
+          }
+        }
+      }
+    },
+    "Export Library as Compiled Book": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Library as Compiled Book"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出全库为合集文档"
+          }
+        }
+      }
+    },
+    "Export Library as Compiled Book (.md)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Library as Compiled Book (.md)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出全库为合集 (.md)..."
+          }
+        }
+      }
+    },
+    "Export Library as Markdown Folder...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Library as Markdown Folder..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出全库为 Markdown 目录..."
+          }
+        }
+      }
+    },
+    "Export Preview (PDF / HTML / Image)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Preview (PDF / HTML / Image)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出预览 (PDF / HTML / 长图)..."
           }
         }
       }
@@ -3395,6 +4500,57 @@
         }
       }
     },
+    "Export as Markdown with Images...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export as Markdown with Images..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出为 Markdown（含图片）..."
+          }
+        }
+      }
+    },
+    "Export as Markdown...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export as Markdown..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出为 Markdown..."
+          }
+        }
+      }
+    },
+    "Export as Rich Text (Word)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export as Rich Text (Word)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出为富文本 (Word)..."
+          }
+        }
+      }
+    },
     "Export typography is decoupled from editor color schemes and applies to PDF, HTML, and Social Card exports.": {
       "extractionState": "manual",
       "localizations": {
@@ -3425,6 +4581,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出完整的文档库为加密 .mdwbk 快照，或从历史备份中恢复。"
+          }
+        }
+      }
+    },
+    "Export your internal library as a portable .mdwbk (v4) file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export your internal library as a portable .mdwbk (v4) file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将内部文库导出为便携的 .mdwbk (v4) 备份文件。"
+          }
+        }
+      }
+    },
+    "Export your whole library as a portable Markdown folder tree, or assemble all local notes into a single compiled Markdown book file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export your whole library as a portable Markdown folder tree, or assemble all local notes into a single compiled Markdown book file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将整个文库导出为标准 Markdown 目录树（含图片），或合并为单个 Markdown 合集文件。"
+          }
+        }
+      }
+    },
+    "Exported %lld notes as a Markdown folder tree.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exported %lld notes as a Markdown folder tree."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导出 %lld 篇笔记为 Markdown 目录树。"
+          }
+        }
+      }
+    },
+    "Exporting...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporting..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在导出..."
           }
         }
       }
@@ -3515,6 +4739,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用端侧离线 OCR 提取图片文本"
+          }
+        }
+      }
+    },
+    "Failed to encode Dropbox request arguments": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to encode Dropbox request arguments"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编码 Dropbox 请求参数失败"
           }
         }
       }
@@ -3771,6 +5012,23 @@
         }
       }
     },
+    "Folders added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders added"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增分组"
+          }
+        }
+      }
+    },
     "Font Settings": {
       "extractionState": "manual",
       "localizations": {
@@ -3938,6 +5196,91 @@
         }
       }
     },
+    "Git Repository": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git Repository"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git 仓库"
+          }
+        }
+      }
+    },
+    "Git executable was not found. Install Xcode Command Line Tools or Git first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git executable was not found. Install Xcode Command Line Tools or Git first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检测到 Git，请先安装 Xcode Command Line Tools 或 Git。"
+          }
+        }
+      }
+    },
+    "Git provider uses a dedicated sync flow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git provider uses a dedicated sync flow."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git 同步源使用专用同步流程。"
+          }
+        }
+      }
+    },
+    "Git remote is reachable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git remote is reachable."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端 Git 仓库可正常连接。"
+          }
+        }
+      }
+    },
+    "Git remote is reachable. The repository has no branches yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git remote is reachable. The repository has no branches yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端 Git 仓库可正常连接（当前尚无分支）。"
+          }
+        }
+      }
+    },
     "GitHub": {
       "extractionState": "manual",
       "localizations": {
@@ -3978,6 +5321,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google 搜索引擎 ID (CX)"
+          }
+        }
+      }
+    },
+    "Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分组"
           }
         }
       }
@@ -4343,6 +5703,57 @@
         }
       }
     },
+    "Images restored": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images restored"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复图片"
+          }
+        }
+      }
+    },
+    "Import Files...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Files..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入文件..."
+          }
+        }
+      }
+    },
+    "Import a .mdwbk backup and merge it or replace your library.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a .mdwbk backup and merge it or replace your library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 .mdwbk 备份文件，可选择智能合并或替换当前文库。"
+          }
+        }
+      }
+    },
     "Import...": {
       "extractionState": "manual",
       "localizations": {
@@ -4389,6 +5800,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "收集箱 (默认)"
+          }
+        }
+      }
+    },
+    "Include local images in backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include local images in backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在备份中包含本地图片"
+          }
+        }
+      }
+    },
+    "Including images makes the backup fully portable across machines. Excluding them produces a much smaller file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Including images makes the backup fully portable across machines. Excluding them produces a much smaller file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含图片可实现跨设备完整迁移；不包含图片时备份文件体积更小。"
+          }
+        }
+      }
+    },
+    "Incorrect password. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incorrect password. Please try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码不正确，请重试。"
           }
         }
       }
@@ -4668,6 +6130,74 @@
         }
       }
     },
+    "Invalid image file name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid image file name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的图片文件名"
+          }
+        }
+      }
+    },
+    "Invalid image file name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid image file name."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的图片文件名。"
+          }
+        }
+      }
+    },
+    "Invalid server URL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid server URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的服务器地址"
+          }
+        }
+      }
+    },
+    "Invalid server response": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid server response"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回了无效响应"
+          }
+        }
+      }
+    },
     "Invoke AI directly at cursor with floating command bar and selection capsule. Review line-by-line diffs with deduplicated safety snapshots.": {
       "extractionState": "manual",
       "localizations": {
@@ -4780,6 +6310,40 @@
         }
       }
     },
+    "Last run: %lld added, %lld updated, %lld conflicts, %lld images downloaded, %lld images uploaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last run: %lld added, %lld updated, %lld conflicts, %lld images downloaded, %lld images uploaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次同步：新增 %lld、更新 %lld、冲突快照 %lld、下载图片 %lld、上传图片 %lld"
+          }
+        }
+      }
+    },
+    "Last synced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last synced"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次同步"
+          }
+        }
+      }
+    },
     "Last synced: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -4808,6 +6372,23 @@
         }
       }
     },
+    "Legacy Encrypted Backup Detected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legacy Encrypted Backup Detected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到旧版加密备份"
+          }
+        }
+      }
+    },
     "Levels": {
       "extractionState": "manual",
       "localizations": {
@@ -4827,6 +6408,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "文稿库"
+          }
+        }
+      }
+    },
+    "Library Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文库备份"
           }
         }
       }
@@ -4861,6 +6459,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "文档库已恢复"
+          }
+        }
+      }
+    },
+    "Library container is not ready.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library container is not ready."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文库数据库尚未就绪。"
           }
         }
       }
@@ -5049,6 +6664,23 @@
         }
       }
     },
+    "Local Git repository folder is ready.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Git repository folder is ready."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地 Git 仓库目录已就绪。"
+          }
+        }
+      }
+    },
     "Local LLM (Complex Operations)": {
       "extractionState": "manual",
       "localizations": {
@@ -5095,6 +6727,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "本地 RAG 与 [[WikiLinks]] 双向链接"
+          }
+        }
+      }
+    },
+    "Local Repository Path": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Repository Path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地仓库路径"
           }
         }
       }
@@ -5172,6 +6821,23 @@
         }
       }
     },
+    "Markdown Folder...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown Folder..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown 目录..."
+          }
+        }
+      }
+    },
     "Markdown XL": {
       "extractionState": "manual",
       "localizations": {
@@ -5190,6 +6856,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Markdown XL 保持标题与正文同字号。标准模式则会缩放标题。"
+          }
+        }
+      }
+    },
+    "Markdown with Images...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown with Images..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown（含图片）..."
           }
         }
       }
@@ -5397,6 +7080,40 @@
         }
       }
     },
+    "Merge with Current Library (Recommended)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge with Current Library (Recommended)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与当前文库智能合并（推荐）"
+          }
+        }
+      }
+    },
+    "Merging changes...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merging changes..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在合并变更..."
+          }
+        }
+      }
+    },
     "Metadata": {
       "extractionState": "manual",
       "localizations": {
@@ -5593,6 +7310,23 @@
         }
       }
     },
+    "Multi-Provider Cloud Sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multi-Provider Cloud Sync"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多源双向云端同步"
+          }
+        }
+      }
+    },
     "Native KaTeX mathematical formula rendering, Mermaid diagram visual generation, and multi-document combined book export.": {
       "extractionState": "manual",
       "localizations": {
@@ -5688,6 +7422,23 @@
         }
       }
     },
+    "Nextcloud, Jianguoyun, Synology NAS, Alist, or any WebDAV server": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nextcloud, Jianguoyun, Synology NAS, Alist, or any WebDAV server"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 Nextcloud、坚果云、群晖 NAS、Alist 或任意 WebDAV 服务"
+          }
+        }
+      }
+    },
     "Night Owl": {
       "extractionState": "manual",
       "localizations": {
@@ -5778,6 +7529,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "无结构"
+          }
+        }
+      }
+    },
+    "No backup file selected yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No backup file selected yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未选择备份文件。"
           }
         }
       }
@@ -5963,6 +7731,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "笔记"
+          }
+        }
+      }
+    },
+    "Notes added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes added"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增笔记"
+          }
+        }
+      }
+    },
+    "Notes are merged by note ID. Conflicting versions are kept automatically as history snapshots, and existing notes are never deleted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes are merged by note ID. Conflicting versions are kept automatically as history snapshots, and existing notes are never deleted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按笔记唯一 ID 智能合并，冲突版本自动保存为历史快照，不会删除现有笔记。"
+          }
+        }
+      }
+    },
+    "Notes updated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes updated"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新笔记"
+          }
+        }
+      }
+    },
+    "Nothing to Export": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to Export"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无可导出内容"
           }
         }
       }
@@ -6268,6 +8104,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速打开..."
+          }
+        }
+      }
+    },
+    "Open Safety Backups Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Safety Backups Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开安全备份目录"
           }
         }
       }
@@ -6580,6 +8433,40 @@
         }
       }
     },
+    "Personal Access Token": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Access Token"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人访问令牌 (PAT)"
+          }
+        }
+      }
+    },
+    "Personal Access Token (Optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Access Token (Optional)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人访问令牌（可选）"
+          }
+        }
+      }
+    },
     "Pin to Top": {
       "extractionState": "manual",
       "localizations": {
@@ -6643,6 +8530,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "润色改写"
+          }
+        }
+      }
+    },
+    "Prefix": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefix"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路径前缀"
           }
         }
       }
@@ -6725,6 +8629,23 @@
         }
       }
     },
+    "Pulling from Git...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulling from Git..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在从 Git 拉取..."
+          }
+        }
+      }
+    },
     "Pure": {
       "extractionState": "manual",
       "localizations": {
@@ -6732,6 +8653,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "纯净"
+          }
+        }
+      }
+    },
+    "Pushing to Git...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushing to Git..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在推送至 Git..."
           }
         }
       }
@@ -6803,6 +8741,23 @@
         }
       }
     },
+    "Readable Markdown folder tree synced via local Git to GitHub/GitLab/Gitee": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Readable Markdown folder tree synced via local Git to GitHub/GitLab/Gitee"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以可读 Markdown 目录树同步至 GitHub / GitLab / Gitee 或本地 Git 仓库"
+          }
+        }
+      }
+    },
     "Reading Notes": {
       "extractionState": "manual",
       "localizations": {
@@ -6848,6 +8803,23 @@
         }
       }
     },
+    "Region": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区域 (Region)"
+          }
+        }
+      }
+    },
     "Reject (Esc)": {
       "extractionState": "manual",
       "localizations": {
@@ -6861,6 +8833,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "放弃 (Esc)"
+          }
+        }
+      }
+    },
+    "Remote Folder Path": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Folder Path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端目录路径"
+          }
+        }
+      }
+    },
+    "Remote Path": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端路径"
+          }
+        }
+      }
+    },
+    "Remote URL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端仓库 URL"
           }
         }
       }
@@ -6974,6 +8997,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "替换全部"
+          }
+        }
+      }
+    },
+    "Replace Entire Library": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace Entire Library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换整个文库"
           }
         }
       }
@@ -7096,6 +9136,23 @@
         }
       }
     },
+    "Restore Backup (.mdwbk)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Backup (.mdwbk)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复备份 (.mdwbk)..."
+          }
+        }
+      }
+    },
     "Restore Complete": {
       "extractionState": "manual",
       "localizations": {
@@ -7175,6 +9232,23 @@
         }
       }
     },
+    "Restore Library from Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Library from Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从备份恢复文库"
+          }
+        }
+      }
+    },
     "Restore Library...": {
       "extractionState": "manual",
       "localizations": {
@@ -7182,6 +9256,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "还原文稿库..."
+          }
+        }
+      }
+    },
+    "Restore Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复模式"
           }
         }
       }
@@ -7350,6 +9441,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "运行于独立的 Apple Silicon MLX XPC 子进程。无需安装 Ollama，与主编辑器彻底进程隔离。"
+          }
+        }
+      }
+    },
+    "S3 Access Key ID is missing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 Access Key ID is missing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 S3 Access Key ID。"
+          }
+        }
+      }
+    },
+    "S3 Secret Access Key is missing. Please save it again in Sync settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 Secret Access Key is missing. Please save it again in Sync settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 S3 Secret Access Key，请在同步设置中重新填写。"
+          }
+        }
+      }
+    },
+    "S3 access key ID and secret access key are required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 access key ID and secret access key are required"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要填写 S3 Access Key ID 与 Secret Access Key"
+          }
+        }
+      }
+    },
+    "S3 bucket name is required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 bucket name is required"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要填写 S3 存储桶名称"
+          }
+        }
+      }
+    },
+    "S3-Compatible Storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3-Compatible Storage"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S3 兼容对象存储"
+          }
+        }
+      }
+    },
+    "Safety Backup Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety Backup Created"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已创建安全备份"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Save Backup (.mdwbk)...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Backup (.mdwbk)..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存备份 (.mdwbk)..."
+          }
+        }
+      }
+    },
+    "Save Library Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Library Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存文库备份"
           }
         }
       }
@@ -7602,6 +9846,23 @@
         }
       }
     },
+    "Secret Access Key": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret Access Key"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret Access Key"
+          }
+        }
+      }
+    },
     "Security & Data Encryption": {
       "extractionState": "manual",
       "localizations": {
@@ -7615,6 +9876,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "数据安全与加密"
+          }
+        }
+      }
+    },
+    "Select Cloud Sync Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Cloud Sync Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择云盘同步目录"
           }
         }
       }
@@ -7660,6 +9938,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择图片"
+          }
+        }
+      }
+    },
+    "Select Local Git Repository Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Local Git Repository Folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择本地 Git 仓库目录"
           }
         }
       }
@@ -7808,6 +10103,23 @@
         }
       }
     },
+    "Server URL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器 URL"
+          }
+        }
+      }
+    },
     "Set Master Password": {
       "extractionState": "manual",
       "localizations": {
@@ -7821,6 +10133,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置主加密密码"
+          }
+        }
+      }
+    },
+    "Set Up Sync...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Up Sync..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置云端同步..."
           }
         }
       }
@@ -8299,6 +10628,23 @@
         }
       }
     },
+    "Stored securely in the macOS Keychain.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored securely in the macOS Keychain."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全存储于 macOS 钥匙串（Keychain）。"
+          }
+        }
+      }
+    },
     "Strikethrough": {
       "extractionState": "manual",
       "localizations": {
@@ -8574,6 +10920,40 @@
         }
       }
     },
+    "Sync Before Quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync Before Quit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出前同步"
+          }
+        }
+      }
+    },
+    "Sync Disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync Disabled"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未启用同步"
+          }
+        }
+      }
+    },
     "Sync Files": {
       "extractionState": "manual",
       "localizations": {
@@ -8625,6 +11005,40 @@
         }
       }
     },
+    "Sync Provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync Provider"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步方式"
+          }
+        }
+      }
+    },
+    "Sync Settings...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync Settings..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步设置..."
+          }
+        }
+      }
+    },
     "Sync error: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -8642,6 +11056,23 @@
         }
       }
     },
+    "Sync on Launch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync on Launch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动时自动同步"
+          }
+        }
+      }
+    },
     "Synchronizing...": {
       "extractionState": "manual",
       "localizations": {
@@ -8655,6 +11086,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在同步..."
+          }
+        }
+      }
+    },
+    "Syncing images...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncing images..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在同步图片..."
           }
         }
       }
@@ -8871,6 +11319,23 @@
         }
       }
     },
+    "Test Connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Connection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试连接"
+          }
+        }
+      }
+    },
     "Text": {
       "extractionState": "manual",
       "localizations": {
@@ -8889,6 +11354,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "TextKit 2 引擎"
+          }
+        }
+      }
+    },
+    "The remote vault is an encrypted backup file. Use \"Restore Backup\" to decrypt and restore it first, then sync again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The remote vault is an encrypted backup file. Use \"Restore Backup\" to decrypt and restore it first, then sync again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远端同步文件为旧版加密备份，请先通过「恢复备份」解密恢复后再同步。"
+          }
+        }
+      }
+    },
+    "The server returned an unexpected response.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server returned an unexpected response."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回了非预期响应。"
+          }
+        }
+      }
+    },
+    "The token is stored in the macOS Keychain and is never written to .git/config.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The token is stored in the macOS Keychain and is never written to .git/config."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "令牌仅存于 macOS 钥匙串，绝不写入 .git/config。"
           }
         }
       }
@@ -8943,6 +11459,23 @@
         }
       }
     },
+    "There are no local notes available to compile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no local notes available to compile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前没有可供合集导出的本地笔记。"
+          }
+        }
+      }
+    },
     "Thinking": {
       "extractionState": "manual",
       "localizations": {
@@ -8978,6 +11511,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "此备份文件已通过 AES-256 加密，请输入解密密码以进行恢复。"
+          }
+        }
+      }
+    },
+    "This backup was created by an older version of MDWriter and is password protected. Enter the password to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was created by an older version of MDWriter and is password protected. Enter the password to continue."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该备份由旧版 MDWriter 创建并受密码保护，请输入解密密码继续。"
           }
         }
       }
@@ -9323,6 +11873,23 @@
         }
       }
     },
+    "Unified Backup v4 & Export Hub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unified Backup v4 & Export Hub"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统一备份 v4 与导出体系"
+          }
+        }
+      }
+    },
     "Unload Weights": {
       "extractionState": "manual",
       "localizations": {
@@ -9424,6 +11991,40 @@
         }
       }
     },
+    "Uploading library...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploading library..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在上传文库..."
+          }
+        }
+      }
+    },
+    "Use Path-Style URLs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Path-Style URLs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Path-Style 路径风格"
+          }
+        }
+      }
+    },
     "Use ⌘ + I or drag and drop to insert images": {
       "extractionState": "manual",
       "localizations": {
@@ -9431,6 +12032,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 ⌘ + I 或直接拖拽插入图片"
+          }
+        }
+      }
+    },
+    "Username": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Username"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户名"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         }
       }
@@ -9542,6 +12177,57 @@
         }
       }
     },
+    "WebDAV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV"
+          }
+        }
+      }
+    },
+    "WebDAV password is missing. Please save it again in Sync settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV password is missing. Please save it again in Sync settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 WebDAV 密码，请在同步设置中重新填写。"
+          }
+        }
+      }
+    },
+    "WebDAV server URL is not configured.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV server URL is not configured."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未配置 WebDAV 服务器地址。"
+          }
+        }
+      }
+    },
     "Weekly Summary": {
       "extractionState": "manual",
       "localizations": {
@@ -9649,6 +12335,23 @@
         }
       }
     },
+    "What's New in MDWriter 4.6": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's New in MDWriter 4.6"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MDWriter 4.6 新特性"
+          }
+        }
+      }
+    },
     "WikiLink": {
       "extractionState": "manual",
       "localizations": {
@@ -9728,6 +12431,23 @@
         }
       }
     },
+    "Your library has been restored from the backup.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library has been restored from the backup."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文库已成功从备份恢复。"
+          }
+        }
+      }
+    },
     "Zoom In": {
       "extractionState": "manual",
       "localizations": {
@@ -9746,6 +12466,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "缩小"
+          }
+        }
+      }
+    },
+    "auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "auto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "auto"
+          }
+        }
+      }
+    },
+    "branches": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "branches"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个分支"
           }
         }
       }
@@ -9774,6 +12528,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "字符"
+          }
+        }
+      }
+    },
+    "failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败"
+          }
+        }
+      }
+    },
+    "https://<account>.r2.cloudflarestorage.com": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://<account>.r2.cloudflarestorage.com"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://<account>.r2.cloudflarestorage.com"
+          }
+        }
+      }
+    },
+    "https://dav.example.com/dav/": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://dav.example.com/dav/"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://dav.example.com/dav/"
+          }
+        }
+      }
+    },
+    "https://github.com/user/mdwriter-notes.git": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://github.com/user/mdwriter-notes.git"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://github.com/user/mdwriter-notes.git"
           }
         }
       }
@@ -9829,6 +12651,40 @@
         }
       }
     },
+    "iCloud Drive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        }
+      }
+    },
+    "iCloud Drive, Dropbox, OneDrive, Google Drive, or any local folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive, Dropbox, OneDrive, Google Drive, or any local folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 iCloud Drive、Dropbox、OneDrive、Google Drive 或任意本地目录"
+          }
+        }
+      }
+    },
     "iCloud Sync (CloudKit)": {
       "extractionState": "manual",
       "localizations": {
@@ -9876,6 +12732,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "image.png 或 https://"
+          }
+        }
+      }
+    },
+    "main": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "main"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "main"
+          }
+        }
+      }
+    },
+    "mdwriter/": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mdwriter/"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mdwriter/"
           }
         }
       }

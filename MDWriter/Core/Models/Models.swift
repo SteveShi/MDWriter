@@ -466,6 +466,8 @@ final class Folder {
     var name: String
     var createdAt: Date
     var icon: String
+    /// 跨设备同步用的稳定标识（v4 备份 / 合并引擎依赖它做去重）
+    var syncID: UUID = UUID()
 
     @Relationship(deleteRule: .cascade, inverse: \Note.folder)
     var notes: [Note] = []
@@ -475,10 +477,11 @@ final class Folder {
 
     var parent: Folder?
 
-    init(name: String, icon: String = "folder") {
+    init(name: String, icon: String = "folder", syncID: UUID = UUID()) {
         self.name = name
         self.icon = icon
         self.createdAt = Date()
+        self.syncID = syncID
     }
 }
 
@@ -492,6 +495,8 @@ final class Note {
     var isPinned: Bool = false  // 置顶状态
     var order: Int = 0  // 用于记录手动排序顺序
     var tags: [String] = []  // Keywords
+    /// 跨设备同步用的稳定标识（v4 备份 / 合并引擎依赖它做去重）
+    var syncID: UUID = UUID()
     var folder: Folder?
     var externalFilePath: String? = nil  // 外部挂载文件夹关联路径
 
@@ -504,7 +509,14 @@ final class Note {
     @Relationship(deleteRule: .cascade, inverse: \ChatMessage.note)
     var chatMessages: [ChatMessage] = []
 
-    init(title: String, content: String = "", folder: Folder? = nil, order: Int = 0, isPinned: Bool = false) {
+    init(
+        title: String,
+        content: String = "",
+        folder: Folder? = nil,
+        order: Int = 0,
+        isPinned: Bool = false,
+        syncID: UUID = UUID()
+    ) {
         self.title = title
         self.content = content
         self.createdAt = Date()
@@ -513,6 +525,7 @@ final class Note {
         self.isPinned = isPinned
         self.folder = folder
         self.order = order
+        self.syncID = syncID
     }
 }
 

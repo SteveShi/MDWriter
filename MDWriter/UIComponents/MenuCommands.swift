@@ -40,6 +40,7 @@ struct FileCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
+            // MARK: 1. Create — New Sheet / New Group / Quick Entry
             Button(LocalizedStringKey("New Sheet")) {
                 NotificationCenter.default.post(name: .newNote, object: nil)
             }
@@ -57,35 +58,82 @@ struct FileCommands: Commands {
 
             Divider()
 
-            Button(LocalizedStringKey("Save Version")) {
-                NotificationCenter.default.post(name: .createSnapshot, object: nil)
-            }
-            .keyboardShortcut("s", modifiers: [.command, .option])
-            .disabled(hasSelectedNote != true)
+            // MARK: 2. Versions (local snapshots of the selected document)
+            Menu(LocalizedStringKey("Versions")) {
+                Button(LocalizedStringKey("Save Version")) {
+                    NotificationCenter.default.post(name: .createSnapshot, object: nil)
+                }
+                .keyboardShortcut("s", modifiers: [.command, .option])
+                .disabled(hasSelectedNote != true)
 
-            Button(LocalizedStringKey("Browse Versions...")) {
-                print("DEBUG: Menu item Browse Versions clicked")
-                NotificationCenter.default.post(name: .showSnapshotBrowser, object: nil)
-            }
-            .disabled(hasSelectedNote != true)
-            // Intentionally no shortcut, accessed via menu
-
-            Divider()
-
-            Button(LocalizedStringKey("Backup Library...")) {
-                NotificationCenter.default.post(name: .backupLibrary, object: nil)
-            }
-
-            Button(LocalizedStringKey("Restore Library...")) {
-                NotificationCenter.default.post(name: .restoreLibrary, object: nil)
+                Button(LocalizedStringKey("Browse Versions...")) {
+                    NotificationCenter.default.post(name: .showSnapshotBrowser, object: nil)
+                }
+                .disabled(hasSelectedNote != true)
             }
 
             Divider()
 
-            Button(LocalizedStringKey("Import...")) {
+            // MARK: 3. Import — ⌥⇧⌘I (keeps ⇧⌘I free for Format → Insert Image)
+            Button(LocalizedStringKey("Import Files...")) {
                 NotificationCenter.default.post(name: .importNote, object: nil)
             }
-            .keyboardShortcut("i", modifiers: [.command, .shift])
+            .keyboardShortcut("i", modifiers: [.command, .option, .shift])
+
+            // MARK: 4. Export — documents, groups and the whole library
+            Menu(LocalizedStringKey("Export")) {
+                Button(LocalizedStringKey("Export Preview (PDF / HTML / Image)...")) {
+                    NotificationCenter.default.post(name: .exportPreview, object: nil)
+                }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+                .disabled(hasSelectedNote != true)
+
+                Button(LocalizedStringKey("Export as Markdown...")) {
+                    NotificationCenter.default.post(name: .exportMarkdown, object: nil)
+                }
+                .disabled(hasSelectedNote != true)
+
+                Button(LocalizedStringKey("Export as Markdown with Images...")) {
+                    NotificationCenter.default.post(name: .exportMarkdownWithImages, object: nil)
+                }
+                .disabled(hasSelectedNote != true)
+
+                Button(LocalizedStringKey("Export as Rich Text (Word)...")) {
+                    NotificationCenter.default.post(name: .exportRTF, object: nil)
+                }
+                .disabled(hasSelectedNote != true)
+
+                Divider()
+
+                Button(LocalizedStringKey("Export Current Group as Book (.md)...")) {
+                    NotificationCenter.default.post(name: .exportGroupAsBook, object: nil)
+                }
+
+                Button(LocalizedStringKey("Export Library as Markdown Folder...")) {
+                    NotificationCenter.default.post(name: .exportLibraryAsMarkdown, object: nil)
+                }
+            }
+
+            Divider()
+
+            // MARK: 5. Library Backup / Restore (unified BackupCoordinatorSheet)
+            Menu(LocalizedStringKey("Library Backup")) {
+                Button(LocalizedStringKey("Create Backup (.mdwbk)...")) {
+                    NotificationCenter.default.post(name: .backupLibrary, object: nil)
+                }
+
+                Button(LocalizedStringKey("Restore Backup (.mdwbk)...")) {
+                    NotificationCenter.default.post(name: .restoreLibrary, object: nil)
+                }
+            }
+
+            Divider()
+
+            // MARK: 6. Sync
+            Button(LocalizedStringKey("Sync Now")) {
+                NotificationCenter.default.post(name: .syncNow, object: nil)
+            }
+            .keyboardShortcut("s", modifiers: [.command, .shift])
         }
 
         CommandGroup(after: .importExport) {
@@ -93,6 +141,7 @@ struct FileCommands: Commands {
                 NotificationCenter.default.post(name: .printDocument, object: nil)
             }
             .keyboardShortcut("p", modifiers: .command)
+            .disabled(hasSelectedNote != true)
         }
     }
 }
@@ -449,4 +498,16 @@ extension Notification.Name {
     static let showSnapshotBrowser = Notification.Name("showSnapshotBrowser")
     static let backupLibrary = Notification.Name("backupLibrary")
     static let restoreLibrary = Notification.Name("restoreLibrary")
+
+    // Export
+    static let exportPreview = Notification.Name("exportPreview")
+    static let exportMarkdown = Notification.Name("exportMarkdown")
+    static let exportMarkdownWithImages = Notification.Name("exportMarkdownWithImages")
+    static let exportRTF = Notification.Name("exportRTF")
+    static let exportGroupAsBook = Notification.Name("exportGroupAsBook")
+    static let exportLibraryAsMarkdown = Notification.Name("exportLibraryAsMarkdown")
+
+    // Sync
+    static let syncNow = Notification.Name("syncNow")
+    static let openDataSyncSettings = Notification.Name("openDataSyncSettings")
 }
